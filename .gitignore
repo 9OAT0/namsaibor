@@ -1,19 +1,29 @@
 node_modules
 yarn.lock
 
-.DS_Store
-.cache
-.env
-.vercel
 .output
 .nitro
+.tanstack
+.vercel
+.cache
 /build/
 /api/
 /server/build
-/public/build# Sentry Config File
+/public/build
+
+.env
+.env.*
+!.env.example
 .env.sentry-build-plugin
+
+.claude/settings.local.json
+.claude/backups/
+
+*.log
+.DS_Store
+Thumbs.db
+
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
-.tanstack
