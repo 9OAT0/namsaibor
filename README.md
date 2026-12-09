@@ -1,36 +1,40 @@
-# TanStack Start - Basic Example
+# น้ำใสบ่
 
-This is the basic TanStack Start example, demonstrating the fundamentals of building applications with TanStack Router and TanStack Start.
+เว็บรวมผลตรวจโลหะหนักในแม่น้ำและลำน้ำของจังหวัดอุบลราชธานี พร้อมผลแม่น้ำโขงช่วงเหนือน้ำ ทำเป็นโปรเจกต์ส่วนตัว ไม่ใช่เว็บของหน่วยงานรัฐ และไม่ใช่คำแนะนำทางการแพทย์
 
-- [TanStack Router Docs](https://tanstack.com/router)
+## หลักของข้อมูล
 
-It's deployed automagically with Netlify!
+- ทุกผลมีแหล่งที่มา วันที่ และจุดเก็บตัวอย่าง
+- ไม่มีผลตรวจไม่ได้แปลว่าปลอดภัย
+- ไม่ใช้ค่าของพื้นที่อื่นแทนอุบลฯ
+- ผลในแม่น้ำใช้แทนน้ำดื่ม น้ำประปา หรือปลาไม่ได้
 
-- [Netlify](https://netlify.com/)
+วิธีรวมผลและเกณฑ์ที่ใช้อยู่ในหน้า "เกี่ยวกับ" ของเว็บ
 
-## Start a new project based on this example
+## ข้อมูล
 
-To start a new project based on this example, run:
+| ข้อมูล | ที่อยู่ | อัปเดต |
+|---|---|---|
+| ผลตรวจน้ำและตะกอน ข่าวที่สรุปแล้ว | `src/water/water.json` | แก้ไฟล์เอง |
+| ขอบเขตอำเภอ | `src/water/ubon-districts.json` | จาก OpenStreetMap |
+| หัวข้อข่าวล่าสุด | สคพ.12, MRC, สำนักข่าวชายขอบ | เว็บดึงใหม่เมื่อมีคนเข้า ไม่บ่อยกว่าชั่วโมงละครั้ง |
+| แมงกานีสและเหล็กในน้ำบาดาล | data.go.th | เว็บดึงใหม่เมื่อมีคนเข้า ไม่บ่อยกว่าวันละครั้ง |
 
-```sh
-npx gitpick TanStack/router/tree/main/examples/react/start-basic start-basic
-```
+เว็บไม่อ่านตัวเลขจากข่าวเอง เมื่อมีผลตรวจทางการใหม่ หน้าแรกจะเตือน แล้วต้องเพิ่มผลลงใน `water.json` และเปลี่ยน `checkedOn` เป็นวันที่ตรวจแหล่งข้อมูลล่าสุด
 
-## Getting Started
+## เริ่มใช้
 
-From your terminal:
-
-```sh
-pnpm install
-pnpm dev
-```
-
-This starts your app in development mode, rebuilding assets on file changes.
-
-## Build
-
-To build the app for production:
+ต้องใช้ Node.js 22 ขึ้นไป
 
 ```sh
-pnpm build
+npm install
+npm run dev
+npm test
+npm run build
 ```
+
+`npm run build` จะรันเทสต์ก่อน ถ้า `water.json` ผิดรูปแบบ build จะหยุด
+
+## สร้างด้วย
+
+TanStack Start, React 19, Vite 8, Tailwind CSS 4, Zod 4, Leaflet และ Vitest

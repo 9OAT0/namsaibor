@@ -73,6 +73,45 @@ function About() {
       </section>
 
       <section className="space-y-3">
+        <h2 className="text-xl font-bold">เกณฑ์สารหนูในตะกอนดิน</h2>
+        <table className="card w-full text-left tabular-nums">
+          <tbody className="divide-y">
+            <tr>
+              <th scope="row" className="px-4 py-2 font-semibold">ปกป้องสัตว์หน้าดิน</th>
+              <td className="px-4 py-2 text-right">ไม่เกิน {SEDIMENT_PROTECTIVE} มก./กก.</td>
+            </tr>
+            <tr>
+              <th scope="row" className="px-4 py-2 font-semibold">ไม่ปลอดภัยต่อสัตว์หน้าดิน</th>
+              <td className="px-4 py-2 text-right">ตั้งแต่ {SEDIMENT_UNSAFE} มก./กก.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p className="text-sm text-muted">
+          ตามมาตรฐานคุณภาพตะกอนดินในแหล่งน้ำผิวดินที่ สคพ.12 ระบุในภาพประกอบรายงาน
+          ค่านี้ใช้ประเมินสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน
+        </p>
+        <SourceLine source={water.sources['epo12-sediment']} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">วิธีรวมผล</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            สถานะของอำเภอใช้ผลล่าสุดของแต่ละจุดและแต่ละสาร แล้วแสดงผลที่แย่ที่สุด
+            จุดที่เกินเกณฑ์จึงไม่ถูกซ่อนด้วยผลใหม่ของจุดอื่น
+          </li>
+          <li>
+            เมื่อผลขัดกัน เช่น ชุดตรวจพกพาเกินเกณฑ์แต่ผลห้องปฏิบัติการไม่เกิน
+            เราแสดงทั้งสองผลพร้อมวิธีตรวจ และใช้ผลที่แย่กว่าเป็นสถานะรวม
+            เพราะการบอกว่าไม่เกินทั้งที่เกินอันตรายกว่าการเตือนเกินจริง
+            แม้ผลห้องปฏิบัติการจะเชื่อถือได้มากกว่า
+          </li>
+          <li>ผลที่ไม่ระบุวันเก็บตัวอย่าง ใช้เดือนที่ประกาศแทน และระบุไว้ข้างผล</li>
+          <li>ค่า "ต่ำกว่า" ที่เท่ากับเกณฑ์พอดี นับว่าไม่เกินเกณฑ์</li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
         <h2 className="text-xl font-bold">ข้อจำกัด</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>ผลตรวจในแม่น้ำใช้แทนน้ำประปา น้ำบาดาล หรือปลาไม่ได้</li>
