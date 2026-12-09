@@ -17,7 +17,7 @@ const BOUNDS: Record<Zone, Leaflet.LatLngBoundsLiteral> = {
   upstream: [[15.9, 101.5], [18.5, 105.2]],
 }
 
-const STATUSES: Status[] = ['within', 'watch', 'exceeds', 'no-data']
+const STATUSES: Status[] = ['within', 'exceeds', 'no-data']
 
 type Loaded = {
   L: typeof Leaflet
@@ -113,7 +113,7 @@ export function DistrictMap({
       if (icon && !plain) pin.append(icon.cloneNode(true))
       pin.append(district.name)
       const sediment = summarize(district, 'sediment').status
-      const alert = medium === 'water' && (sediment === 'watch' || sediment === 'exceeds')
+      const alert = medium === 'water' && sediment === 'exceeds'
       const alertIcon = icons.current?.querySelector(`[data-status="${sediment}"] svg`)
       if (alert && alertIcon) pin.append(alertIcon.cloneNode(true))
       const marker = L.marker(district.point, {
@@ -123,7 +123,7 @@ export function DistrictMap({
         .addTo(layer)
       marker
         .getElement()
-        ?.setAttribute('aria-label', `${district.name}: ${STATUS_LABEL[status]}${alert ? ` ตะกอนดิน${STATUS_LABEL[sediment]}` : ''}`)
+        ?.setAttribute('aria-label', `${district.name}: ${STATUS_LABEL[status]}${alert ? ' ตะกอนดินเกินมาตรฐาน' : ''}`)
     }
 
     return () => {

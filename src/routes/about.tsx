@@ -2,8 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { SourceLine } from '~/components/Source'
 import { StatusBadge } from '~/components/Status'
 import {
-  SEDIMENT_PROTECTIVE,
-  SEDIMENT_UNSAFE,
+  SEDIMENT_LIMIT,
   SUBSTANCES,
   SUBSTANCE_LABEL,
   WATER_LIMIT,
@@ -35,15 +34,10 @@ function About() {
             <dd>ผลล่าสุดของทุกจุดที่มีข้อมูลไม่เกินเกณฑ์ ใช้ได้เฉพาะจุดและวันที่เก็บตัวอย่าง</dd>
           </div>
           <div>
-            <dt><StatusBadge status="watch" /></dt>
-            <dd>
-              ใช้กับตะกอนดินที่มีสารหนูเกินค่าปกป้องสัตว์หน้าดิน {SEDIMENT_PROTECTIVE} มก./กก.
-              แต่ยังไม่ถึงระดับไม่ปลอดภัย {SEDIMENT_UNSAFE} มก./กก.
-            </dd>
-          </div>
-          <div>
             <dt><StatusBadge status="exceeds" /></dt>
-            <dd>ผลล่าสุดของอย่างน้อยหนึ่งจุดเกินเกณฑ์</dd>
+            <dd>
+              ผลล่าสุดของอย่างน้อยหนึ่งจุดเกินเกณฑ์ สำหรับตะกอนดินหมายถึงเกินมาตรฐานที่ปกป้องสัตว์หน้าดิน
+            </dd>
           </div>
           <div>
             <dt><StatusBadge status="no-data" /></dt>
@@ -77,24 +71,21 @@ function About() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold">เกณฑ์สารหนูในตะกอนดิน</h2>
         <table className="card w-full text-left tabular-nums">
-          <tbody className="divide-y">
+          <tbody>
             <tr>
               <th scope="row" className="px-4 py-2 font-semibold">ปกป้องสัตว์หน้าดิน</th>
-              <td className="px-4 py-2 text-right">ไม่เกิน {SEDIMENT_PROTECTIVE} มก./กก.</td>
-            </tr>
-            <tr>
-              <th scope="row" className="px-4 py-2 font-semibold">ไม่ปลอดภัยต่อสัตว์หน้าดิน</th>
-              <td className="px-4 py-2 text-right">ตั้งแต่ {SEDIMENT_UNSAFE} มก./กก.</td>
+              <td className="px-4 py-2 text-right">ไม่เกิน {SEDIMENT_LIMIT} มก./กก. น้ำหนักแห้ง</td>
             </tr>
           </tbody>
         </table>
         <p className="text-sm text-muted">
-          ค่า {SEDIMENT_PROTECTIVE} มก./กก. น้ำหนักแห้ง เป็นมาตรฐานตามประกาศ
-          ค่านี้ใช้ปกป้องสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน และประกาศไม่ได้กำหนดค่าสารหนูเพื่อปกป้องคนผ่านห่วงโซ่อาหาร
+          เป็นมาตรฐานเดียวสำหรับสารหนูในตะกอนตามประกาศ ใช้ปกป้องสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน
+          และประกาศไม่ได้กำหนดค่าสารหนูเพื่อปกป้องคนผ่านห่วงโซ่อาหาร
         </p>
         <SourceLine source={water.sources['std-sediment']} />
         <p className="text-sm text-muted">
-          ค่า {SEDIMENT_UNSAFE} มก./กก. ไม่อยู่ในประกาศ เป็นระดับที่ สคพ.12 ใช้ในรายงานตะกอนดิน
+          รายงานของ สคพ.12 ยังอ้างระดับไม่ปลอดภัยต่อสัตว์หน้าดิน 33 มก./กก.
+          ค่านี้ไม่อยู่ในประกาศ เว็บนี้จึงไม่ใช้ตัดสินผล
         </p>
         <SourceLine source={water.sources['epo12-sediment']} />
       </section>

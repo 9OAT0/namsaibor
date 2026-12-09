@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   findDistrict,
+  sampleSchema,
   stationResults,
   summarize,
   valueNote,
@@ -41,9 +42,8 @@ describe('verdict', () => {
 
   test.each([
     [10, 'within'],
-    [15, 'watch'],
-    [32.9, 'watch'],
-    [33, 'exceeds'],
+    [10.1, 'exceeds'],
+    [30, 'exceeds'],
   ] as const)('sediment %d mg/kg is %s', (upper, expected) => {
     const value = { kind: 'measured', text: String(upper), upper } as const
     expect(verdict({ ...sedimentResult, value })).toBe(expected)
@@ -77,8 +77,19 @@ describe('summarize', () => {
     const summary = summarize(district('nong-khai'), 'water')
     expect(summary.status).toBe('exceeds')
     expect(summary.checks).toEqual([
-      expect.objectContaining({ label: 'สารหนู', dated: 'reported', month: '2026-12' }),
+      expect.objectContaining({
+        label: 'สารหนู',
+        dated: 'reported',
+        month: '2026-12',
+        method: 'ชุดตรวจพกพา',
+        fromNews: true,
+        disputed: true,
+      }),
     ])
+  })
+
+  test('Mekong sediment above the legal standard exceeds it', () => {
+    expect(summarize(district('khong-chiam'), 'sediment').status).toBe('exceeds')
   })
 
   test('districts without stations have no data', () => {
@@ -87,6 +98,23 @@ describe('summarize', () => {
 })
 
 describe('data', () => {
+  const sample = (values: Record<string, string>) => ({
+    medium: 'water',
+    month: '2026-11',
+    period: 'พ.ย. 2569',
+    source: 'epo12-water',
+    values,
+  })
+
+  test.each([
+    [{ arsenic: '<0.01' }, true],
+    [{ arsenic: '<0.05' }, false],
+    [{ cadmium: '<0.01' }, false],
+    [{ manganese: '<0.10' }, true],
+  ])('a detection limit of %o is accepted: %s', (values, accepted) => {
+    expect(sampleSchema.safeParse(sample(values)).success).toBe(accepted)
+  })
+
   test('samples without a sampling month carry the date they were reported', () => {
     const undated = water.stations
       .flatMap((s) => s.samples)

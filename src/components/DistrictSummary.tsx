@@ -1,18 +1,42 @@
 import { DrinkingNote } from './DrinkingNote'
 import { StatusIcon } from './Status'
-import { MEDIA, MEDIUM_LABEL, STALE_LABEL, formatMonth, isStale, summarize, type District } from '~/water/water'
+import {
+  MEDIA,
+  MEDIUM_LABEL,
+  STALE_LABEL,
+  formatMonth,
+  isStale,
+  summarize,
+  type District,
+  type Medium,
+} from '~/water/water'
 
-function sentence({ status, checks, flagged }: ReturnType<typeof summarize>) {
+type Summary = ReturnType<typeof summarize>
+
+function sentence({ status, checks, flagged }: Summary, medium: Medium) {
   switch (status) {
     case 'within':
       return `ไม่เกินเกณฑ์ทั้ง ${checks.length} สารที่ตรวจ`
-    case 'watch':
-      return `${flagged.join(' ')}ควรเฝ้าระวัง`
     case 'exceeds':
-      return `${flagged.join(' ')}เกินเกณฑ์`
+      return medium === 'sediment'
+        ? `${flagged.join(' ')}เกินมาตรฐานที่ปกป้องสัตว์หน้าดิน`
+        : `${flagged.join(' ')}เกินเกณฑ์`
     case 'no-data':
       return 'ยังไม่พบผลตรวจ'
   }
+}
+
+function basis({ month, dated, method, fromNews, disputed }: Summary['checks'][number]) {
+  return [
+    dated === 'sampled'
+      ? `เก็บตัวอย่าง ${formatMonth(month)}`
+      : `ประกาศ ${formatMonth(month)} ไม่ระบุวันเก็บ`,
+    method,
+    fromNews && 'จากข่าว',
+    disputed && 'อีกผลไม่เกินเกณฑ์',
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 export function DistrictSummary({ district }: { district: District }) {
@@ -20,7 +44,7 @@ export function DistrictSummary({ district }: { district: District }) {
     <ul className="divide-y">
       {MEDIA.map((medium) => {
         const summary = summarize(district, medium)
-        const groups = Object.groupBy(summary.checks, (c) => `${c.month} ${c.dated}`)
+        const groups = Object.groupBy(summary.checks, basis)
         return (
           <li key={medium} className="flex gap-3 py-4">
             <span className="pt-1">
@@ -28,22 +52,17 @@ export function DistrictSummary({ district }: { district: District }) {
             </span>
             <div>
               <p className="text-muted">{MEDIUM_LABEL[medium]}</p>
-              <p className="text-lg font-bold">{sentence(summary)}</p>
+              <p className="text-lg font-bold">{sentence(summary, medium)}</p>
               {Object.entries(groups)
-                .sort(([a], [b]) => b.localeCompare(a))
-                .map(([key, checks = []]) => {
-                  const { month, dated } = checks[0]
-                  return (
-                    <p key={key} className="text-sm text-muted">
-                      {dated === 'sampled'
-                        ? `เก็บตัวอย่าง ${formatMonth(month)}`
-                        : `ประกาศ ${formatMonth(month)} ไม่ระบุวันเก็บ`}
-                      :{' '}
-                      {checks.map((c) => c.label).join(' ')}
-                      {isStale(month) && <strong className="text-watch"> · {STALE_LABEL}</strong>}
-                    </p>
-                  )
-                })}
+                .sort(([, a = []], [, b = []]) => b[0].month.localeCompare(a[0].month))
+                .map(([text, checks = []]) => (
+                  <p key={text} className="text-sm text-muted">
+                    {checks.map((c) => c.label).join(' ')}: {text}
+                    {isStale(checks[0].month) && (
+                      <strong className="text-watch"> · {STALE_LABEL}</strong>
+                    )}
+                  </p>
+                ))}
             </div>
           </li>
         )

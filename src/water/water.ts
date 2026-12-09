@@ -8,7 +8,7 @@ export const ZONES = ['ubon', 'upstream'] as const
 export type Substance = (typeof SUBSTANCES)[number]
 export type Medium = (typeof MEDIA)[number]
 export type Zone = (typeof ZONES)[number]
-type Verdict = 'within' | 'watch' | 'exceeds'
+type Verdict = 'within' | 'exceeds'
 export type Status = Verdict | 'no-data'
 
 export const SUBSTANCE_LABEL: Record<Substance, string> = {
@@ -26,7 +26,6 @@ export const MEDIUM_LABEL: Record<Medium, string> = {
 
 export const STATUS_LABEL: Record<Status, string> = {
   within: 'ไม่เกินเกณฑ์',
-  watch: 'เฝ้าระวัง',
   exceeds: 'เกินเกณฑ์',
   'no-data': 'ยังไม่มีข้อมูล',
 }
@@ -39,8 +38,11 @@ export const WATER_LIMIT: Record<Substance, number> = {
   manganese: 1,
 }
 
-export const SEDIMENT_PROTECTIVE = 10
-export const SEDIMENT_UNSAFE = 33
+export const SEDIMENT_LIMIT = 10
+
+function limitOf(medium: Medium, substance: Substance) {
+  return medium === 'water' ? WATER_LIMIT[substance] : SEDIMENT_LIMIT
+}
 
 type Value =
   | { kind: 'not-detected' }
@@ -73,7 +75,7 @@ const sampleBase = {
   method: z.string().optional(),
 }
 
-const sampleSchema = z.discriminatedUnion('medium', [
+export const sampleSchema = z.discriminatedUnion('medium', [
   z.object({
     ...sampleBase,
     medium: z.literal('water'),
@@ -89,6 +91,15 @@ const sampleSchema = z.discriminatedUnion('medium', [
   if (!month) {
     ctx.addIssue({ code: 'custom', message: `Sample needs month or reported: ${sample.period}` })
     return z.NEVER
+  }
+  const values = Object.entries(sample.values) as [Substance, Value][]
+  for (const [substance, value] of values) {
+    if (value.kind === 'below' && value.upper > limitOf(sample.medium, substance)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `Detection limit <${value.text} is above the ${substance} standard, so it cannot be judged: ${sample.period}`,
+      })
+    }
   }
   return { ...sample, month, dated: sample.month ? ('sampled' as const) : ('reported' as const) }
 })
@@ -187,16 +198,12 @@ export function stationResults(station: Station) {
 export function verdict({ value, medium, substance }: Result): Verdict {
   if (value.kind === 'not-detected') return 'within'
   if (value.kind === 'reported') return value.verdict
-  if (medium === 'water') {
-    return value.upper > WATER_LIMIT[substance] ? 'exceeds' : 'within'
-  }
-  if (value.upper >= SEDIMENT_UNSAFE) return 'exceeds'
-  return value.upper > SEDIMENT_PROTECTIVE ? 'watch' : 'within'
+  return value.upper > limitOf(medium, substance) ? 'exceeds' : 'within'
 }
 
 function worst(statuses: Status[]): Status {
   return (
-    (['exceeds', 'watch', 'within'] as const).find((s) => statuses.includes(s)) ??
+    (['exceeds', 'within'] as const).find((s) => statuses.includes(s)) ??
     'no-data'
   )
 }
@@ -228,6 +235,9 @@ export function summarize(district: District, medium: Medium) {
             status: worstStatus,
             month: basis.month,
             dated: basis.dated,
+            method: basis.method,
+            fromNews: water.sources[basis.source].kind === 'news',
+            disputed: matching.some((r) => verdict(r) !== worstStatus),
           },
         ]
       : []
@@ -266,11 +276,7 @@ export function isStale(month: string): boolean {
 
 export function valueNote({ value, medium, substance }: Result): string | undefined {
   if (value.kind === 'not-detected') return 'ต่ำจนเครื่องวัดไม่ได้ ไม่ได้แปลว่าเป็นศูนย์'
-  if (
-    value.kind === 'below' &&
-    medium === 'water' &&
-    value.upper >= WATER_LIMIT[substance]
-  ) {
+  if (value.kind === 'below' && value.upper >= limitOf(medium, substance)) {
     return `${value.text} คือเกณฑ์พอดี จึงบอกไม่ได้ว่าค่าจริงห่างเกณฑ์แค่ไหน`
   }
 }
@@ -292,5 +298,5 @@ export function formatValue({ value, medium }: Result): string {
 export function formatLimit({ medium, substance }: Result): string {
   return medium === 'water'
     ? `เกณฑ์ไม่เกิน ${WATER_LIMIT[substance]} มก./ล.`
-    : `ค่าปกป้องสัตว์หน้าดิน ${SEDIMENT_PROTECTIVE} ระดับไม่ปลอดภัย ${SEDIMENT_UNSAFE} มก./กก.`
+    : `มาตรฐานปกป้องสัตว์หน้าดิน ไม่เกิน ${SEDIMENT_LIMIT} มก./กก.`
 }

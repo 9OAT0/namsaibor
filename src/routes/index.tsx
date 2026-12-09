@@ -38,7 +38,7 @@ const ZONE_LABEL: Record<Zone, string> = {
 const overview = MEDIA.map((medium) => {
   const known = ubonDistricts.filter((d) => summarize(d, medium).status !== 'no-data')
   const status: Status =
-    (['exceeds', 'watch', 'within'] as const).find((s) =>
+    (['exceeds', 'within'] as const).find((s) =>
       known.some((d) => summarize(d, medium).status === s),
     ) ?? 'no-data'
   const flagged = known.filter((d) => summarize(d, medium).status === status)
@@ -52,6 +52,7 @@ const overview = MEDIA.map((medium) => {
       status === 'within'
         ? `ทุกจุดที่ตรวจใน ${known.length} อำเภอ`
         : flagged.map((d) => d.name).join(' '),
+    note: medium === 'sediment' ? 'มาตรฐานนี้ปกป้องสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน' : undefined,
   }
 })
 
@@ -117,12 +118,13 @@ function Home() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold">ผลล่าสุดที่มีของอุบลฯ</h2>
           <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-3">
-            {overview.map(({ label, status, months, detail }) => (
+            {overview.map(({ label, status, months, detail, note }) => (
               <div key={label}>
                 <dt className="text-muted">{label}</dt>
                 <dd>
                   <span className="text-2xl"><StatusBadge status={status} /></span>
                   <p>{detail}</p>
+                  {note && <p className="text-sm text-muted">{note}</p>}
                   {months.length > 0 && (
                     <p className="text-sm text-muted">
                       ตรวจ {[...new Set([months[0], months[months.length - 1]])].map(formatMonth).join(' ถึง ')}
@@ -190,14 +192,13 @@ function Home() {
                 {zone === 'ubon' && (
                   <span className="flex flex-wrap gap-x-4 text-base text-ink">
                     <span><i className="mr-1.5 inline-block size-3 rounded-sm bg-within/60" />ไม่เกินเกณฑ์</span>
-                    <span><i className="mr-1.5 inline-block size-3 rounded-sm bg-watch/60" />เฝ้าระวัง</span>
                     <span><i className="mr-1.5 inline-block size-3 rounded-sm bg-exceeds/60" />เกินเกณฑ์</span>
                     <span><i className="mr-1.5 inline-block size-3 rounded-sm bg-nodata/40" />ยังไม่มีข้อมูล</span>
                   </span>
                 )}
                 {medium === 'water' && (
                   <span className="flex items-center gap-1.5 text-base text-ink">
-                    <StatusIcon status="watch" /> ตะกอนดินควรเฝ้าระวัง
+                    <StatusIcon status="exceeds" /> ตะกอนดินเกินมาตรฐาน
                   </span>
                 )}
                 ผลเป็นของจุดตรวจในพื้นที่นั้น ไม่ใช่น้ำทั้งพื้นที่
