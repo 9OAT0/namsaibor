@@ -10,6 +10,7 @@ const EPO12_PAGES = [1, 2, 3, 4]
 
 type FeedItem = {
   title: string
+  isResult: boolean
   url: string
   date: string
   publisher: string
@@ -19,6 +20,13 @@ type FeedItem = {
 type Feed = {
   publisher: string
   load: () => Promise<FeedItem[]>
+}
+
+export function isOfficialResult(title: string): boolean {
+  return (
+    /ผล(การ)?(ตรวจ|วิเคราะห์)/.test(title) ||
+    /\b(results?|showed|exceed(s|ed)?|within standard)\b/i.test(title)
+  )
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', quot: '"', lt: '<', gt: '>', nbsp: ' ' }
@@ -38,13 +46,14 @@ async function request(url: string | URL) {
   return response
 }
 
-function parseThaiDate(text: string) {
-  const [day, monthName, year] = text.trim().split(/\s+/)
+export function parseThaiDate(text: string) {
+  const [day, monthName, year = ''] = text.trim().split(/\s+/)
   const month = MONTHS.indexOf(monthName) + 1
-  if (!month) throw new Error(`Unreadable date: ${text}`)
+  if (!month || !/^\d{2}$|^\d{4}$/.test(year)) throw new Error(`Unreadable date: ${text}`)
+  const buddhistYear = year.length === 2 ? 2500 + Number(year) : Number(year)
   return z.iso
     .date()
-    .parse(`${Number(year) + 1957}-${String(month).padStart(2, '0')}-${day.padStart(2, '0')}`)
+    .parse(`${buddhistYear - 543}-${String(month).padStart(2, '0')}-${day.padStart(2, '0')}`)
 }
 
 async function loadEpo12Page(page: number): Promise<FeedItem[]> {
@@ -56,6 +65,7 @@ async function loadEpo12Page(page: number): Promise<FeedItem[]> {
     ),
   ].map(([, id, title, date]) => ({
     title: plainText(title),
+    isResult: isOfficialResult(plainText(title)),
     url: `${EPO12}/th/news/detail/${id}`,
     date: parseThaiDate(date),
     publisher: 'สคพ.12',
@@ -86,6 +96,7 @@ async function loadPosts(
   const posts = postsSchema.parse(await (await request(url)).json())
   return posts.map((post) => ({
     title: plainText(post.title.rendered),
+    isResult: isOfficialResult(plainText(post.title.rendered)),
     url: post.link,
     date: post.date.slice(0, 10),
     publisher,

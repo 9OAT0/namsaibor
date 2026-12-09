@@ -66,7 +66,8 @@ const valueSchema = z.string().transform((text, ctx): Value => {
 })
 
 const sampleBase = {
-  month: z.string().regex(/^\d{4}-\d{2}$/),
+  month: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+  reported: z.iso.date().optional(),
   period: z.string(),
   source: z.string(),
   method: z.string().optional(),
@@ -83,7 +84,14 @@ const sampleSchema = z.discriminatedUnion('medium', [
     medium: z.literal('sediment'),
     values: z.strictObject({ arsenic: valueSchema }),
   }),
-])
+]).transform((sample, ctx) => {
+  const month = sample.month ?? sample.reported?.slice(0, 7)
+  if (!month) {
+    ctx.addIssue({ code: 'custom', message: `Sample needs month or reported: ${sample.period}` })
+    return z.NEVER
+  }
+  return { ...sample, month, dated: sample.month ? ('sampled' as const) : ('reported' as const) }
+})
 
 const waterSchema = z
   .object({
@@ -214,7 +222,14 @@ export function summarize(district: District, medium: Medium) {
     const worstStatus = worst(matching.map(verdict))
     const basis = matching.find((r) => verdict(r) === worstStatus)
     return basis
-      ? [{ label: SUBSTANCE_LABEL[substance], status: worstStatus, month: basis.month }]
+      ? [
+          {
+            label: SUBSTANCE_LABEL[substance],
+            status: worstStatus,
+            month: basis.month,
+            dated: basis.dated,
+          },
+        ]
       : []
   })
   return {

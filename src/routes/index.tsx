@@ -227,14 +227,18 @@ function Home() {
 
 function NewNotice({ items }: { items: Awaited<ReturnType<typeof getFeed>>['items'] }) {
   const fresh = items.filter(
-    (i) => i.kind === 'official' && i.date > water.checkedOn && !isSummarized(i.url),
+    (i) =>
+      i.kind === 'official' &&
+      i.isResult &&
+      i.date > water.checkedOn &&
+      !isSummarized(i.url),
   )
   if (fresh.length === 0) return null
   return (
     <p className="border-l-4 border-exceeds pl-3">
-      <strong>มีประกาศทางการใหม่ {fresh.length} เรื่องที่ยังไม่รวมในผลนี้</strong>{' '}
+      <strong>มีผลตรวจทางการใหม่ {fresh.length} เรื่องที่ยังไม่รวมในผลนี้</strong>{' '}
       <Link to="/news" search={{ kind: 'official' }} className="link">
-        อ่านประกาศ
+        อ่านผลตรวจ
       </Link>
     </p>
   )

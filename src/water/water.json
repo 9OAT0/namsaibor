@@ -132,25 +132,25 @@
       {"medium":"water","month":"2025-09","period":"ก.ค.–ก.ย. 2568","source":"transborder","values":{"arsenic":"0.011–0.015"}}
     ]},
     {"id":"sangkhom","district":"sangkhom","river":"แม่น้ำโขง","name":"อ.สังคม จ.หนองคาย","samples":[
-      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","reported":"2026-12-02","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
       {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.011"}}
     ]},
     {"id":"nong-khai","district":"nong-khai","river":"แม่น้ำโขง","name":"อ.เมือง จ.หนองคาย","samples":[
-      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","reported":"2026-12-02","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
       {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.010"}}
     ]},
     {"id":"phon-phisai","district":"phon-phisai","river":"แม่น้ำโขง","name":"อ.โพนพิสัย จ.หนองคาย","samples":[
-      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","reported":"2026-12-02","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
       {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.012"}}
     ]},
     {"id":"friendship-bridge","district":"nong-khai","river":"แม่น้ำโขง","name":"สะพานมิตรภาพไทย–ลาว 1","samples":[
-      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (รายงาน 2 ธ.ค. 2569)","source":"naewna-nk","method":"ชุดตรวจพกพา","values":{"arsenic":"0.012"}}
+      {"medium":"water","reported":"2026-12-02","period":"ไม่ระบุวัน (รายงาน 2 ธ.ค. 2569)","source":"naewna-nk","method":"ชุดตรวจพกพา","values":{"arsenic":"0.012"}}
     ]},
     {"id":"sangkhom-villages","district":"sangkhom","river":"แม่น้ำโขง","name":"บ้านภูเขาทอง บ้านม่วง บ้านผาตั้ง","samples":[
-      {"medium":"water","month":"2026-11","period":"ไม่ระบุวัน (รายงาน 26 พ.ย. 2569)","source":"transborder-nov","method":"ห้องปฏิบัติการ","values":{"arsenic":"0.006"}}
+      {"medium":"water","reported":"2026-11-26","period":"ไม่ระบุวัน (รายงาน 26 พ.ย. 2569)","source":"transborder-nov","method":"ห้องปฏิบัติการ","values":{"arsenic":"0.006"}}
     ]},
     {"id":"khrok-nio","district":"loei","river":"แม่น้ำโขง","name":"บ้านครกนิ้ว","samples":[
-      {"medium":"water","month":"2026-11","period":"ไม่ระบุวัน (รายงาน 20 พ.ย. 2569)","source":"thaipbs","values":{"arsenic":"0.013"}}
+      {"medium":"water","reported":"2026-11-20","period":"ไม่ระบุวัน (รายงาน 20 พ.ย. 2569)","source":"thaipbs","values":{"arsenic":"0.013"}}
     ]},
     {"id":"bueng-kan","district":"bueng-kan","river":"แม่น้ำโขง","name":"จ.บึงกาฬ","samples":[
       {"medium":"water","month":"2026-09","period":"ส.ค.–ก.ย. 2569","source":"transborder","values":{"arsenic":"exceeds"}}

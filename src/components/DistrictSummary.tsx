@@ -20,7 +20,7 @@ export function DistrictSummary({ district }: { district: District }) {
     <ul className="divide-y">
       {MEDIA.map((medium) => {
         const summary = summarize(district, medium)
-        const months = [...new Set(summary.checks.map((c) => c.month))].sort().reverse()
+        const groups = Object.groupBy(summary.checks, (c) => `${c.month} ${c.dated}`)
         return (
           <li key={medium} className="flex gap-3 py-4">
             <span className="pt-1">
@@ -29,16 +29,21 @@ export function DistrictSummary({ district }: { district: District }) {
             <div>
               <p className="text-muted">{MEDIUM_LABEL[medium]}</p>
               <p className="text-lg font-bold">{sentence(summary)}</p>
-              {months.map((month) => (
-                <p key={month} className="text-sm text-muted">
-                  ผล {formatMonth(month)}:{' '}
-                  {summary.checks
-                    .filter((c) => c.month === month)
-                    .map((c) => c.label)
-                    .join(' ')}
-                  {isStale(month) && <strong className="text-watch"> · {STALE_LABEL}</strong>}
-                </p>
-              ))}
+              {Object.entries(groups)
+                .sort(([a], [b]) => b.localeCompare(a))
+                .map(([key, checks = []]) => {
+                  const { month, dated } = checks[0]
+                  return (
+                    <p key={key} className="text-sm text-muted">
+                      {dated === 'sampled'
+                        ? `เก็บตัวอย่าง ${formatMonth(month)}`
+                        : `ประกาศ ${formatMonth(month)} ไม่ระบุวันเก็บ`}
+                      :{' '}
+                      {checks.map((c) => c.label).join(' ')}
+                      {isStale(month) && <strong className="text-watch"> · {STALE_LABEL}</strong>}
+                    </p>
+                  )
+                })}
             </div>
           </li>
         )
