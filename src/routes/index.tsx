@@ -82,8 +82,8 @@ function Home() {
 
   return (
     <>
-      <header className="-mt-px overflow-hidden bg-deep text-white">
-        <div className="wrap space-y-5 pt-6 pb-8 sm:pt-10">
+      <header>
+        <div className="wrap space-y-5 pt-4 pb-6 sm:pt-8">
           <h1 className="text-[1.75rem] leading-tight font-bold sm:text-5xl sm:leading-tight">
             น้ำใกล้บ้านคุณ
             <br />
@@ -102,24 +102,19 @@ function Home() {
                 <option key={d.id} value={d.id}>{d.name}</option>
               ))}
             </select>
-            <button className="min-h-11 rounded-lg bg-khong px-5 font-bold whitespace-nowrap text-[#10273b]">
+            <button className="min-h-11 rounded-full bg-deep px-6 font-bold whitespace-nowrap text-white">
               ดูผล
             </button>
           </form>
         </div>
-        <svg viewBox="0 0 1200 70" preserveAspectRatio="none" className="-mb-px block h-12 w-full sm:h-16" aria-hidden="true">
-          <path d="M0 52C260 70 420 8 700 22S1060 44 1200 0V70H0Z" className="fill-khong" />
-          <path d="M0 44C240 62 430 34 690 44S1040 64 1200 40V70H0Z" className="fill-mun" />
-          <path d="M0 60C280 72 500 50 760 60S1080 70 1200 56V70H0Z" className="fill-surface" />
-        </svg>
       </header>
 
       <div className="wrap space-y-10 py-6">
         <section className="space-y-4">
           <h2 className="text-2xl font-bold">ผลล่าสุดที่มีของอุบลฯ</h2>
-          <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-3">
+          <dl className="grid gap-4 sm:grid-cols-3">
             {overview.map(({ label, status, months, detail, note }) => (
-              <div key={label}>
+              <div key={label} className="card">
                 <dt className="text-muted">{label}</dt>
                 <dd>
                   <span className="text-2xl"><StatusBadge status={status} /></span>
@@ -134,7 +129,7 @@ function Home() {
                 </dd>
               </div>
             ))}
-            <div>
+            <div className="card">
               <dt className="text-muted">ปลาและน้ำประปา</dt>
               <dd>
                 <span className="text-2xl"><StatusBadge status="no-data" /></span>
@@ -205,7 +200,7 @@ function Home() {
               </figcaption>
             </figure>
             {selected && selected.zone === zone ? (
-              <aside className="card">
+              <aside className="space-y-4">
                 <h3 className="text-2xl font-bold">{selected.name}</h3>
                 <DistrictSummary district={selected} />
                 <Link

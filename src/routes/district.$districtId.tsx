@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { DistrictSummary } from '~/components/DistrictSummary'
+import { DistrictHero, DistrictSummary } from '~/components/DistrictSummary'
 import { NotFound } from '~/components/NotFound'
 import { StatusBadge } from '~/components/Status'
 import { getUbonWells } from '~/water/groundwater'
@@ -25,11 +25,12 @@ function DistrictPage() {
   const stations = districtStations(district)
   return (
     <article className="wrap max-w-2xl space-y-8 py-6">
-      <header className="space-y-1">
+      <header className="space-y-2">
         <Link to="/" search={{ district: district.id }} className="link inline-block py-2 text-sm">
           กลับไปแผนที่
         </Link>
-        <h1 className="text-4xl font-bold">{district.name}</h1>
+        <h1 className="text-center text-4xl font-bold">{district.name}</h1>
+        <DistrictHero district={district} />
       </header>
 
       <DistrictSummary district={district} />

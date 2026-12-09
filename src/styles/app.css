@@ -3,7 +3,8 @@
 
 @theme {
   --font-sans: 'Noto Sans Thai', 'Leelawadee UI', 'Sukhumvit Set', system-ui, sans-serif;
-  --color-surface: light-dark(#f4f7f9, #0c1a26);
+  --color-surface: light-dark(#eef5fa, #0c1a26);
+  --color-sky: light-dark(#a9d4f2, #0f3350);
   --color-panel: light-dark(#ffffff, #13273a);
   --color-ink: light-dark(#10273b, #e6eef5);
   --color-muted: light-dark(#4d6274, #a3b7c8);
@@ -31,7 +32,13 @@
   }
 
   body {
-    @apply bg-surface text-ink;
+    @apply min-h-dvh bg-surface text-ink;
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-sky) 0,
+      var(--color-surface) 32rem
+    );
+    background-repeat: no-repeat;
   }
 
   h1,
@@ -55,11 +62,11 @@
   }
 
   .card {
-    @apply rounded-xl border bg-panel p-4;
+    @apply rounded-3xl border border-white/60 bg-panel/85 p-5 shadow-[0_8px_30px_-12px_rgb(15_53_87/0.25)] backdrop-blur-md dark:border-white/10;
   }
 
   .field {
-    @apply min-h-11 rounded-lg border bg-panel px-3 text-ink;
+    @apply min-h-11 rounded-full border border-white/60 bg-panel/85 px-4 text-ink backdrop-blur-md dark:border-white/10;
   }
 
   .pill {

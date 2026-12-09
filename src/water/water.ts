@@ -40,7 +40,7 @@ export const WATER_LIMIT: Record<Substance, number> = {
 
 export const SEDIMENT_LIMIT = 10
 
-function limitOf(medium: Medium, substance: Substance) {
+export function limitOf(medium: Medium, substance: Substance) {
   return medium === 'water' ? WATER_LIMIT[substance] : SEDIMENT_LIMIT
 }
 
@@ -234,6 +234,7 @@ export function summarize(district: District, medium: Medium) {
       ? [
           {
             label: SUBSTANCE_LABEL[substance],
+            result: basis,
             status: worstStatus,
             month: basis.month,
             dated: basis.dated,

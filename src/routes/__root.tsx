@@ -40,7 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="bg-deep text-white">
+        <div>
           <nav className="wrap flex items-center gap-x-6 py-3">
             <Link to="/" className="mr-auto py-2 text-2xl font-bold">
               น้ำใสบ่
