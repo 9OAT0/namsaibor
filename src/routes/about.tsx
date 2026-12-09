@@ -51,7 +51,7 @@ function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">เกณฑ์ในน้ำผิวดิน</h2>
-        <table className="card w-full text-left tabular-nums">
+        <div className="card px-1 py-2"><table className="w-full text-left tabular-nums">
           <tbody className="divide-y">
             {SUBSTANCES.map((s) => (
               <tr key={s}>
@@ -60,7 +60,7 @@ function About() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <p className="text-sm text-muted">
           ใช้กับแหล่งน้ำประเภทที่ 2–4 เกณฑ์แคดเมียมใช้ค่าสำหรับน้ำที่กระด้างไม่เกิน 100 มก./ล.
           ถ้ากระด้างกว่านั้น เกณฑ์คือ 0.05 มก./ล.
@@ -70,14 +70,14 @@ function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">เกณฑ์สารหนูในตะกอนดิน</h2>
-        <table className="card w-full text-left tabular-nums">
+        <div className="card px-1 py-2"><table className="w-full text-left tabular-nums">
           <tbody>
             <tr>
               <th scope="row" className="px-4 py-2 font-semibold">ปกป้องสัตว์หน้าดิน</th>
               <td className="px-4 py-2 text-right">ไม่เกิน {SEDIMENT_LIMIT} มก./กก. น้ำหนักแห้ง</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p className="text-sm text-muted">
           เป็นมาตรฐานเดียวสำหรับสารหนูในตะกอนตามประกาศ ใช้ปกป้องสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน
           และประกาศไม่ได้กำหนดค่าสารหนูเพื่อปกป้องคนผ่านห่วงโซ่อาหาร
@@ -92,7 +92,7 @@ function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">วิธีรวมผล</h2>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="card list-disc space-y-1 pl-10">
           <li>
             สถานะของอำเภอใช้ผลล่าสุดของแต่ละจุดและแต่ละสาร แล้วแสดงผลที่แย่ที่สุด
             จุดที่เกินเกณฑ์จึงไม่ถูกซ่อนด้วยผลใหม่ของจุดอื่น
@@ -109,7 +109,7 @@ function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">ข้อจำกัด</h2>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="card list-disc space-y-1 pl-10">
           <li>ผลตรวจในแม่น้ำใช้แทนน้ำประปา น้ำบาดาล หรือปลาไม่ได้</li>
           <li>รายงานไตรมาส 4/2569 บอกแค่รหัสจุด เราเทียบที่ตั้งจากรายงาน ส.ค. 2568</li>
           <li>สัญลักษณ์บนแผนที่บอกพื้นที่ ไม่ใช่พิกัดเก็บตัวอย่าง</li>
@@ -118,7 +118,7 @@ function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">ที่มา</h2>
-        <ul className="space-y-2">
+        <ul className="card space-y-2">
           {Object.entries(water.sources).map(([id, source]) => (
             <li key={id}><SourceLine source={source} /></li>
           ))}

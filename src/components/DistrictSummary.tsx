@@ -54,7 +54,7 @@ function basis(check: Check) {
 
 const BAR_MAX = 1.5
 
-function LimitBar({ result, status }: { result: Result; status: Check['status'] }) {
+export function LimitBar({ result, status }: { result: Result; status: Check['status'] }) {
   if (result.value.kind !== 'measured') return null
   const share = result.value.upper / limitOf(result.medium, result.substance)
   return (

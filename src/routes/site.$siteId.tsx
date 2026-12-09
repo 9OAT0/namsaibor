@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { LimitBar } from '~/components/DistrictSummary'
 import { NotFound } from '~/components/NotFound'
 import { SourceLine } from '~/components/Source'
 import { StatusBadge } from '~/components/Status'
@@ -49,7 +50,7 @@ function SitePage() {
         </p>
       </header>
       {station.samples.map((sample) => (
-        <section key={sample.medium + sample.period} className="card space-y-2">
+        <section key={sample.medium + sample.period} className="card space-y-1">
           <h2 className="text-xl font-bold">{MEDIUM_LABEL[sample.medium]}</h2>
           <p className="text-muted">เก็บตัวอย่าง {sample.period}
             {sample.method && ` · ${sample.method}`}
@@ -58,17 +59,19 @@ function SitePage() {
             {results
               .filter((r) => r.medium === sample.medium && r.period === sample.period)
               .map((result) => (
-                <li
-                  key={result.substance}
-                  className="flex flex-wrap items-center justify-between gap-x-4 py-3"
-                >
-                  <div>
-                    <h3 className="font-semibold">{SUBSTANCE_LABEL[result.substance]}</h3>
-                    <p className="tabular-nums">{formatValue(result)}</p>
-                    <p className="text-sm text-muted">{formatLimit(result)}</p>
-                    {valueNote(result) && <p className="text-sm">{valueNote(result)}</p>}
+                <li key={result.substance} className="py-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold">{SUBSTANCE_LABEL[result.substance]}</h3>
+                      <StatusBadge status={verdict(result)} />
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="font-semibold tabular-nums">{formatValue(result)}</p>
+                      <p className="text-xs text-muted">{formatLimit(result)}</p>
+                    </div>
                   </div>
-                  <StatusBadge status={verdict(result)} />
+                  <LimitBar result={result} status={verdict(result)} />
+                  {valueNote(result) && <p className="mt-2 text-sm">{valueNote(result)}</p>}
                 </li>
               ))}
           </ul>

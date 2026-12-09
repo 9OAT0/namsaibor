@@ -38,7 +38,7 @@ function News() {
             to="/news"
             search={{ kind: filter.kind }}
             data-on={filter.kind === kind}
-            className="pill"
+            className="pill border-white/60 bg-panel/85 backdrop-blur-md dark:border-white/10 data-[on=true]:border-deep data-[on=true]:bg-deep data-[on=true]:text-white"
           >
             {filter.label}
           </Link>
@@ -52,9 +52,9 @@ function News() {
         </Suspense>
       </section>
       <h2 className="text-xl font-bold">ที่สรุปแล้ว</h2>
-      <ol className="space-y-8 border-l-4 border-khong pl-5">
+      <ol className="space-y-4">
         {events.map((event) => (
-          <li key={event.date + event.title} className="space-y-1">
+          <li key={event.date + event.title} className="card space-y-1">
             <p className="text-sm text-muted">
               {event.date} · {event.place}
             </p>
