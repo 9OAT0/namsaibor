@@ -29,7 +29,7 @@ function DistrictPage() {
         <Link to="/" search={{ district: district.id }} className="link inline-block py-2 text-sm">
           กลับไปแผนที่
         </Link>
-        <h1 className="text-center text-4xl font-bold">{district.name}</h1>
+        <h1 className="text-center text-4xl font-semibold">{district.name}</h1>
         <DistrictHero district={district} />
       </header>
 
@@ -37,7 +37,7 @@ function DistrictPage() {
 
       {stations.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold">ดูตัวเลขของแต่ละจุด</h2>
+          <h2 className="text-xl font-semibold">ดูตัวเลขของแต่ละจุด</h2>
           <ul className="card divide-y py-1">
             {stations.map((station) => (
               <li key={station.id}>
@@ -47,7 +47,7 @@ function DistrictPage() {
                   className="flex flex-wrap items-center justify-between gap-x-4 py-3 hover:underline"
                 >
                   <span>
-                    <span className="block font-semibold">{station.name}</span>
+                    <span className="block font-medium">{station.name}</span>
                     <span className="text-sm text-muted">
                       {station.river} · ล่าสุด {station.samples[0].period}
                       {station.samples[0].method && ` · ${station.samples[0].method}`}
@@ -69,7 +69,7 @@ function DistrictPage() {
         href="https://epo12.pcd.go.th"
         target="_blank"
         rel="noreferrer"
-        className="pill font-semibold"
+        className="pill font-medium"
       >
         ขอข้อมูลจาก สคพ.12
       </a>
@@ -89,7 +89,7 @@ function Groundwater({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-bold">แมงกานีสและเหล็กในน้ำบาดาล</h2>
+      <h2 className="text-xl font-semibold">แมงกานีสและเหล็กในน้ำบาดาล</h2>
       {data.kind === 'unavailable' ? (
         <p className="card">ดึงข้อมูลจาก data.go.th ไม่ได้ในตอนนี้</p>
       ) : wells.length === 0 ? (

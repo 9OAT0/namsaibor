@@ -4,12 +4,13 @@ import { z } from 'zod'
 import { DistrictMap } from '~/components/DistrictMap'
 import { DistrictSummary } from '~/components/DistrictSummary'
 import { DrinkingNote } from '~/components/DrinkingNote'
-import { StatusBadge, StatusIcon } from '~/components/Status'
+import { StatusBadge, StatusIcon, StatusRing } from '~/components/Status'
 import { getFeed } from '~/water/feed'
 import {
   MEDIA,
   MEDIUM_LABEL,
   STALE_LABEL,
+  STATUS_LABEL,
   ZONES,
   findDistrict,
   formatMonth,
@@ -83,13 +84,13 @@ function Home() {
   return (
     <>
       <header>
-        <div className="wrap space-y-5 pt-4 pb-6 sm:pt-8">
-          <h1 className="text-[1.75rem] leading-tight font-bold sm:text-5xl sm:leading-tight">
+        <div className="wrap flex flex-col items-center space-y-5 pt-4 pb-8 text-center sm:pt-8">
+          <h1 className="text-[1.75rem] leading-tight font-medium sm:text-5xl sm:leading-tight">
             น้ำใกล้บ้านคุณ
             <br />
             เคยตรวจโลหะหนักหรือยัง?
           </h1>
-          <form onSubmit={openDistrict} className="flex max-w-lg gap-2">
+          <form onSubmit={openDistrict} className="flex w-full max-w-lg gap-2">
             <select
               name="district"
               required
@@ -102,22 +103,23 @@ function Home() {
                 <option key={d.id} value={d.id}>{d.name}</option>
               ))}
             </select>
-            <button className="min-h-11 rounded-full bg-deep px-6 font-bold whitespace-nowrap text-white">
+            <button className="min-h-11 rounded-full bg-deep px-6 font-semibold whitespace-nowrap text-white">
               ดูผล
             </button>
           </form>
+          <UbonHero />
         </div>
       </header>
 
       <div className="wrap space-y-10 py-6">
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">ผลล่าสุดที่มีของอุบลฯ</h2>
+          <h2 className="text-2xl font-semibold">ผลล่าสุดที่มีของอุบลฯ</h2>
           <dl className="grid gap-4 sm:grid-cols-3">
             {overview.map(({ label, status, months, detail, note }) => (
               <div key={label} className="card">
                 <dt className="text-muted">{label}</dt>
                 <dd>
-                  <span className="text-2xl"><StatusBadge status={status} /></span>
+                  <StatusBadge status={status} />
                   <p>{detail}</p>
                   {note && <p className="text-sm text-muted">{note}</p>}
                   {months.length > 0 && (
@@ -132,7 +134,7 @@ function Home() {
             <div className="card">
               <dt className="text-muted">ปลาและน้ำประปา</dt>
               <dd>
-                <span className="text-2xl"><StatusBadge status="no-data" /></span>
+                <StatusBadge status="no-data" />
                 <p>ไม่ได้แปลว่าปลอดภัย</p>
               </dd>
             </div>
@@ -144,7 +146,7 @@ function Home() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">แตะอำเภอเพื่อดูผล</h2>
+          <h2 className="text-2xl font-semibold">แตะอำเภอเพื่อดูผล</h2>
           <div className="flex flex-wrap justify-between gap-2">
             <div className="flex gap-2">
               {ZONES.map((z) => (
@@ -201,12 +203,12 @@ function Home() {
             </figure>
             {selected && selected.zone === zone ? (
               <aside className="space-y-4">
-                <h3 className="text-2xl font-bold">{selected.name}</h3>
+                <h3 className="text-2xl font-semibold">{selected.name}</h3>
                 <DistrictSummary district={selected} />
                 <Link
                   to="/district/$districtId"
                   params={{ districtId: selected.id }}
-                  className="pill w-full justify-center border-deep bg-deep font-semibold text-white"
+                  className="pill w-full justify-center border-deep bg-deep font-medium text-white"
                 >
                   ดูรายละเอียด
                 </Link>
@@ -218,6 +220,18 @@ function Home() {
         </section>
       </div>
     </>
+  )
+}
+
+function UbonHero() {
+  const { status, detail } = overview[0]
+  return (
+    <div className="flex flex-col items-center gap-1 pt-4">
+      <StatusRing status={status} />
+      <p className="mt-2 text-sm text-muted">น้ำในแม่น้ำของอุบลฯ ที่มีผลตรวจ</p>
+      <p className="text-3xl">{STATUS_LABEL[status]}</p>
+      <p className="text-muted">{detail}</p>
+    </div>
   )
 }
 
@@ -244,7 +258,7 @@ function DistrictList({ districts, medium }: { districts: District[]; medium: Me
   const known = districts.filter((d) => summarize(d, medium).status !== 'no-data')
   return (
     <aside className="card">
-      <h3 className="pb-2 text-lg font-bold">มีผลตรวจ {known.length} จาก {districts.length} แห่ง</h3>
+      <h3 className="pb-2 text-lg font-semibold">มีผลตรวจ {known.length} จาก {districts.length} แห่ง</h3>
       <ul className="divide-y">
         {known.map((d) => (
           <li key={d.id}>

@@ -4,7 +4,8 @@
 @theme {
   --font-sans: 'Noto Sans Thai', 'Leelawadee UI', 'Sukhumvit Set', system-ui, sans-serif;
   --color-surface: light-dark(#eef5fa, #0c1a26);
-  --color-sky: light-dark(#a9d4f2, #0f3350);
+  --color-sky: light-dark(#7cc0ee, #0f3a5c);
+  --color-glow: light-dark(rgb(255 255 255 / 0.7), rgb(140 200 245 / 0.14));
   --color-panel: light-dark(#ffffff, #13273a);
   --color-ink: light-dark(#10273b, #e6eef5);
   --color-muted: light-dark(#4d6274, #a3b7c8);
@@ -33,11 +34,9 @@
 
   body {
     @apply min-h-dvh bg-surface text-ink;
-    background-image: linear-gradient(
-      to bottom,
-      var(--color-sky) 0,
-      var(--color-surface) 32rem
-    );
+    background-image:
+      radial-gradient(ellipse 50rem 26rem at 50% 10rem, var(--color-glow), transparent 70%),
+      linear-gradient(to bottom, var(--color-sky) 0, var(--color-surface) 44rem);
     background-repeat: no-repeat;
   }
 

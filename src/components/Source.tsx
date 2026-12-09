@@ -8,7 +8,7 @@ const KIND_LABEL: Record<Source['kind'], string> = {
 export function SourceTag({ kind }: { kind: Source['kind'] }) {
   return (
     <span
-      className={`rounded border px-1.5 py-0.5 text-xs font-semibold ${kind === 'official' ? 'border-mun text-mun-text' : 'border-khong text-khong-text'}`}
+      className={`rounded border px-1.5 py-0.5 text-xs font-medium ${kind === 'official' ? 'border-mun text-mun-text' : 'border-khong text-khong-text'}`}
     >
       {KIND_LABEL[kind]}
     </span>

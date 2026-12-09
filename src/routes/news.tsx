@@ -30,7 +30,7 @@ function News() {
 
   return (
     <div className="wrap max-w-2xl space-y-6 py-6">
-      <h1 className="text-4xl font-bold">ข่าวและเอกสาร</h1>
+      <h1 className="text-4xl font-semibold">ข่าวและเอกสาร</h1>
       <div className="flex flex-wrap gap-2">
         {FILTERS.map((filter) => (
           <Link
@@ -45,20 +45,20 @@ function News() {
         ))}
       </div>
       <section className="card space-y-2">
-        <h2 className="text-xl font-bold">ข่าวล่าสุดจากต้นทาง</h2>
+        <h2 className="text-xl font-semibold">ข่าวล่าสุดจากต้นทาง</h2>
         <p className="text-sm text-muted">เว็บดึงหัวข้อเอง ยังไม่ได้ตรวจหรือรวมในแผนที่</p>
         <Suspense fallback={<p>กำลังดึงข่าว</p>}>
           <Await promise={feed}>{(data) => <LatestNews data={data} kind={kind} />}</Await>
         </Suspense>
       </section>
-      <h2 className="text-xl font-bold">ที่สรุปแล้ว</h2>
+      <h2 className="text-xl font-semibold">ที่สรุปแล้ว</h2>
       <ol className="space-y-4">
         {events.map((event) => (
           <li key={event.date + event.title} className="card space-y-1">
             <p className="text-sm text-muted">
               {event.date} · {event.place}
             </p>
-            <h3 className="text-lg font-bold">
+            <h3 className="text-lg font-semibold">
               {event.title}
               {event.pending && <span className="text-watch"> (รอผล)</span>}
             </h3>
@@ -88,7 +88,7 @@ function LatestNews({
       <ul className="divide-y">
         {items.map((item) => (
           <li key={item.url} className="py-2">
-            <a href={item.url} target="_blank" rel="noreferrer" className="link font-semibold">
+            <a href={item.url} target="_blank" rel="noreferrer" className="link font-medium">
               {item.title}
             </a>
             <p className="text-sm text-muted">

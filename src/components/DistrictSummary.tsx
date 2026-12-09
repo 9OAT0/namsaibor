@@ -1,5 +1,5 @@
 import { DrinkingNote } from './DrinkingNote'
-import { StatusBadge, StatusIcon } from './Status'
+import { StatusIcon, StatusRing } from './Status'
 import {
   MEDIA,
   MEDIUM_LABEL,
@@ -76,14 +76,14 @@ function SubstanceRow({ check }: { check: Check }) {
     <li className="py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold">{check.label}</p>
+          <p className="font-medium">{check.label}</p>
           <p className="text-sm text-muted">
             {basis(check)}
             {isStale(check.month) && <strong className="text-watch"> · {STALE_LABEL}</strong>}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="font-semibold tabular-nums">{formatValue(check.result)}</p>
+          <p className="font-medium tabular-nums">{formatValue(check.result)}</p>
           <p className="text-xs text-muted">{formatLimit(check.result)}</p>
         </div>
       </div>
@@ -102,7 +102,7 @@ function MediumCard({ district, medium }: { district: District; medium: Medium }
         </span>
         <div>
           <p className="text-sm text-muted">{MEDIUM_LABEL[medium]}</p>
-          <p className="text-lg leading-snug font-bold">{sentence(summary, medium)}</p>
+          <p className="text-lg leading-snug font-medium">{sentence(summary, medium)}</p>
         </div>
       </header>
       {summary.checks.length > 0 && (
@@ -116,7 +116,7 @@ function MediumCard({ district, medium }: { district: District; medium: Medium }
         const kit = overruledKit(check)
         return (
           kit && (
-            <p key={check.label} className="mt-2 rounded-2xl bg-surface px-3 py-2 text-sm font-semibold">
+            <p key={check.label} className="mt-2 rounded-2xl bg-surface px-3 py-2 text-sm font-medium">
               {check.label}: ชุดตรวจพกพาพบว่า{STATUS_LABEL[kit.status]}{' '}
               แต่สถานะใช้ผลห้องปฏิบัติการ เพราะแม่นยำกว่า
             </p>
@@ -139,7 +139,7 @@ export function DistrictSummary({ district }: { district: District }) {
         </span>
         <div>
           <p className="text-sm text-muted">ปลาและน้ำประปา</p>
-          <p className="text-lg font-bold">ยังไม่พบผลตรวจ</p>
+          <p className="text-lg font-medium">ยังไม่พบผลตรวจ</p>
         </div>
       </section>
       <DrinkingNote />
@@ -149,22 +149,11 @@ export function DistrictSummary({ district }: { district: District }) {
 
 export function DistrictHero({ district }: { district: District }) {
   const { status } = summarize(district, 'water')
-  const ring = {
-    within: 'bg-within/15',
-    exceeds: 'bg-exceeds/15',
-    'no-data': 'bg-nodata/15',
-  }[status]
   return (
-    <div className="flex flex-col items-center gap-3 py-2 text-center">
-      <span className={`grid size-44 place-items-center rounded-full ${ring}`}>
-        <span className={`grid size-32 place-items-center rounded-full ${ring}`}>
-          <span className="grid size-20 place-items-center rounded-full bg-panel shadow-sm [&_svg]:size-10">
-            <StatusIcon status={status} />
-          </span>
-        </span>
-      </span>
-      <p className="text-sm text-muted">น้ำในแม่น้ำ</p>
-      <StatusBadge status={status} />
+    <div className="flex flex-col items-center gap-1 py-2 text-center">
+      <StatusRing status={status} />
+      <p className="mt-2 text-sm text-muted">น้ำในแม่น้ำ</p>
+      <p className="text-3xl">{STATUS_LABEL[status]}</p>
     </div>
   )
 }

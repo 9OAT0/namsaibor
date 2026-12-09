@@ -42,21 +42,21 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <div>
           <nav className="wrap flex items-center gap-x-6 py-3">
-            <Link to="/" className="mr-auto py-2 text-2xl font-bold">
+            <Link to="/" className="mr-auto py-2 text-2xl font-semibold">
               น้ำใสบ่
             </Link>
             <Link
               to="/news"
               className="py-2"
               activeOptions={{ includeSearch: false }}
-              activeProps={{ className: 'font-bold underline underline-offset-8' }}
+              activeProps={{ className: 'font-semibold underline underline-offset-8' }}
             >
               ข่าว
             </Link>
             <Link
               to="/about"
               className="py-2"
-              activeProps={{ className: 'font-bold underline underline-offset-8' }}
+              activeProps={{ className: 'font-semibold underline underline-offset-8' }}
             >
               เกี่ยวกับ
             </Link>

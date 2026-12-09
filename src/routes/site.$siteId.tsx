@@ -44,14 +44,14 @@ function SitePage() {
         >
           กลับไป{district.name}
         </Link>
-        <h1 className="text-3xl font-bold">{station.name}</h1>
+        <h1 className="text-3xl font-semibold">{station.name}</h1>
         <p className="text-lg text-muted">
           {station.river} · {district.name}
         </p>
       </header>
       {station.samples.map((sample) => (
         <section key={sample.medium + sample.period} className="card space-y-1">
-          <h2 className="text-xl font-bold">{MEDIUM_LABEL[sample.medium]}</h2>
+          <h2 className="text-xl font-semibold">{MEDIUM_LABEL[sample.medium]}</h2>
           <p className="text-muted">เก็บตัวอย่าง {sample.period}
             {sample.method && ` · ${sample.method}`}
           </p>
@@ -62,11 +62,11 @@ function SitePage() {
                 <li key={result.substance} className="py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="font-semibold">{SUBSTANCE_LABEL[result.substance]}</h3>
+                      <h3 className="font-medium">{SUBSTANCE_LABEL[result.substance]}</h3>
                       <StatusBadge status={verdict(result)} />
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="font-semibold tabular-nums">{formatValue(result)}</p>
+                      <p className="font-medium tabular-nums">{formatValue(result)}</p>
                       <p className="text-xs text-muted">{formatLimit(result)}</p>
                     </div>
                   </div>
