@@ -72,7 +72,7 @@ const sampleBase = {
   reported: z.iso.date().optional(),
   period: z.string(),
   source: z.string(),
-  method: z.string().optional(),
+  method: z.enum(['ห้องปฏิบัติการ', 'ชุดตรวจพกพา']).optional(),
 }
 
 export const sampleSchema = z.discriminatedUnion('medium', [
@@ -223,11 +223,13 @@ export function summarize(district: District, medium: Medium) {
   const latest = districtStations(district)
     .flatMap((station) => latestResults(station, medium))
     .sort((a, b) => b.month.localeCompare(a.month))
-  const status = worst(latest.map(verdict))
   const checks = SUBSTANCES.flatMap((substance) => {
     const matching = latest.filter((r) => r.substance === substance)
-    const worstStatus = worst(matching.map(verdict))
-    const basis = matching.find((r) => verdict(r) === worstStatus)
+    const confirmed = matching.filter((r) => r.method !== 'ชุดตรวจพกพา')
+    const deciding = confirmed.length > 0 ? confirmed : matching
+    const worstStatus = worst(deciding.map(verdict))
+    const basis = deciding.find((r) => verdict(r) === worstStatus)
+    const other = matching.find((r) => verdict(r) !== worstStatus)
     return basis
       ? [
           {
@@ -237,11 +239,12 @@ export function summarize(district: District, medium: Medium) {
             dated: basis.dated,
             method: basis.method,
             fromNews: water.sources[basis.source].kind === 'news',
-            disputed: matching.some((r) => verdict(r) !== worstStatus),
+            other: other && { status: verdict(other), method: other.method },
           },
         ]
       : []
   })
+  const status = worst(checks.map((c) => c.status))
   return {
     status,
     checks,

@@ -4,6 +4,7 @@ import {
   MEDIA,
   MEDIUM_LABEL,
   STALE_LABEL,
+  STATUS_LABEL,
   formatMonth,
   isStale,
   summarize,
@@ -16,7 +17,9 @@ type Summary = ReturnType<typeof summarize>
 function sentence({ status, checks, flagged }: Summary, medium: Medium) {
   switch (status) {
     case 'within':
-      return `ไม่เกินเกณฑ์ทั้ง ${checks.length} สารที่ตรวจ`
+      return checks.length === 1
+        ? `${checks[0].label}ไม่เกินเกณฑ์`
+        : `ไม่เกินเกณฑ์ทั้ง ${checks.length} สารที่ตรวจ`
     case 'exceeds':
       return medium === 'sediment'
         ? `${flagged.join(' ')}เกินมาตรฐานที่ปกป้องสัตว์หน้าดิน`
@@ -26,14 +29,21 @@ function sentence({ status, checks, flagged }: Summary, medium: Medium) {
   }
 }
 
-function basis({ month, dated, method, fromNews, disputed }: Summary['checks'][number]) {
+type Check = Summary['checks'][number]
+
+function overruledKit({ method, other }: Check) {
+  return method !== 'ชุดตรวจพกพา' && other?.method === 'ชุดตรวจพกพา' ? other : undefined
+}
+
+function basis(check: Check) {
+  const { month, dated, method, fromNews, other } = check
   return [
     dated === 'sampled'
       ? `เก็บตัวอย่าง ${formatMonth(month)}`
       : `ประกาศ ${formatMonth(month)} ไม่ระบุวันเก็บ`,
     method,
     fromNews && 'จากข่าว',
-    disputed && 'อีกผลไม่เกินเกณฑ์',
+    other && !overruledKit(check) && `อีกจุด${STATUS_LABEL[other.status]}`,
   ]
     .filter(Boolean)
     .join(' · ')
@@ -63,6 +73,17 @@ export function DistrictSummary({ district }: { district: District }) {
                     )}
                   </p>
                 ))}
+              {summary.checks.map((check) => {
+                const kit = overruledKit(check)
+                return (
+                  kit && (
+                    <p key={check.label} className="mt-1 text-sm font-semibold">
+                      {check.label}: ชุดตรวจพกพาพบว่า{STATUS_LABEL[kit.status]}{' '}
+                      แต่สถานะใช้ผลห้องปฏิบัติการ เพราะแม่นยำกว่า
+                    </p>
+                  )
+                )
+              })}
             </div>
           </li>
         )

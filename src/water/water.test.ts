@@ -73,19 +73,30 @@ describe('summarize', () => {
     }
   })
 
-  test('the worst latest result wins when sources disagree', () => {
+  test('a lab result decides over a portable kit, and the kit result is kept', () => {
     const summary = summarize(district('nong-khai'), 'water')
-    expect(summary.status).toBe('exceeds')
+    expect(summary.status).toBe('within')
     expect(summary.checks).toEqual([
       expect.objectContaining({
         label: 'สารหนู',
         dated: 'reported',
         month: '2026-12',
-        method: 'ชุดตรวจพกพา',
+        method: 'ห้องปฏิบัติการ',
         fromNews: true,
-        disputed: true,
+        other: { status: 'exceeds', method: 'ชุดตรวจพกพา' },
       }),
     ])
+  })
+
+  test('a portable kit decides when no lab result exists', () => {
+    const lab = result('nong-khai', 'arsenic')
+    const original = lab.method
+    lab.method = 'ชุดตรวจพกพา'
+    try {
+      expect(summarize(district('nong-khai'), 'water').status).toBe('exceeds')
+    } finally {
+      lab.method = original
+    }
   })
 
   test('Mekong sediment above the legal standard exceeds it', () => {
