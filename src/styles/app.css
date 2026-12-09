@@ -1,0 +1,121 @@
+@import 'tailwindcss' source('../');
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Noto Sans Thai', 'Leelawadee UI', 'Sukhumvit Set', system-ui, sans-serif;
+  --color-surface: light-dark(#f4f7f9, #0c1a26);
+  --color-panel: light-dark(#ffffff, #13273a);
+  --color-ink: light-dark(#10273b, #e6eef5);
+  --color-muted: light-dark(#4d6274, #a3b7c8);
+  --color-line: light-dark(#d3dde5, #2a4257);
+  --color-deep: #0f3557;
+  --color-khong: #d9a24b;
+  --color-land: light-dark(#e6ecec, #172d3d);
+  --color-mun: light-dark(#4a8fc4, #4384b5);
+  --color-khong-text: light-dark(#7a5010, #e6bf80);
+  --color-mun-text: light-dark(#1c5c8d, #8fc3ec);
+  --color-link: light-dark(#155a8f, #86c1ef);
+  --color-nodata: light-dark(#627585, #93a8b9);
+  --color-within: light-dark(#14734f, #5fd0a0);
+  --color-watch: light-dark(#a15c00, #f2b950);
+  --color-exceeds: light-dark(#b3261e, #ff8a7a);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  body {
+    @apply bg-surface text-ink;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-khong);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-5xl px-4;
+  }
+
+  .link {
+    @apply text-link underline underline-offset-4;
+  }
+
+  .card {
+    @apply rounded-xl border bg-panel p-4;
+  }
+
+  .field {
+    @apply min-h-11 rounded-lg border bg-panel px-3 text-ink;
+  }
+
+  .pill {
+    @apply inline-flex min-h-11 items-center rounded-full border px-4;
+  }
+
+  .pill[data-on='true'] {
+    @apply border-deep bg-deep text-white;
+  }
+
+  .leaflet-container {
+    font: inherit;
+  }
+
+  path.leaflet-interactive:focus {
+    outline: none;
+  }
+
+  path.leaflet-interactive:is(:hover, :focus-visible) {
+    stroke: var(--color-khong);
+    stroke-width: 4;
+  }
+
+  .map-pin > div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    translate: -50% -50%;
+    white-space: nowrap;
+    font-size: clamp(0.6875rem, 0.6rem + 0.4vw, 0.875rem);
+    line-height: 1.2;
+    color: var(--color-ink);
+    text-shadow:
+      0 0 3px var(--color-panel),
+      0 0 3px var(--color-panel),
+      0 0 3px var(--color-panel);
+  }
+
+  .map-pin:not(.no-data) > div {
+    font-weight: 700;
+  }
+
+  .map-pin svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .leaflet-tile-pane {
+    filter: grayscale(0.7);
+    opacity: 0.35;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .leaflet-tile-pane {
+      filter: invert(1) grayscale(1);
+    }
+  }
+}

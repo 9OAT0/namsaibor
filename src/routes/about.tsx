@@ -1,0 +1,94 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { SourceLine } from '~/components/Source'
+import { StatusBadge } from '~/components/Status'
+import {
+  SEDIMENT_PROTECTIVE,
+  SEDIMENT_UNSAFE,
+  SUBSTANCES,
+  SUBSTANCE_LABEL,
+  WATER_LIMIT,
+  formatDate,
+  water,
+} from '~/water/water'
+
+export const Route = createFileRoute('/about')({
+  head: () => ({ meta: [{ title: 'เกี่ยวกับ | น้ำใสบ่' }] }),
+  component: About,
+})
+
+function About() {
+  return (
+    <article className="wrap max-w-2xl space-y-8 py-6">
+      <header className="space-y-2">
+        <h1 className="text-4xl font-bold">เกี่ยวกับน้ำใสบ่</h1>
+        <p className="text-lg">
+          เว็บทำเล่นที่รวมผลตรวจโลหะหนักในน้ำของอุบลฯ ไว้ที่เดียว
+          ข้อมูลตรวจสอบล่าสุด {formatDate(water.checkedOn)}
+        </p>
+      </header>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">วิธีอ่านผล</h2>
+        <dl className="card space-y-3">
+          <div>
+            <dt><StatusBadge status="within" /></dt>
+            <dd>ผลล่าสุดของทุกจุดที่มีข้อมูลไม่เกินเกณฑ์ ใช้ได้เฉพาะจุดและวันที่เก็บตัวอย่าง</dd>
+          </div>
+          <div>
+            <dt><StatusBadge status="watch" /></dt>
+            <dd>
+              ใช้กับตะกอนดินที่มีสารหนูเกินค่าปกป้องสัตว์หน้าดิน {SEDIMENT_PROTECTIVE} มก./กก.
+              แต่ยังไม่ถึงระดับไม่ปลอดภัย {SEDIMENT_UNSAFE} มก./กก.
+            </dd>
+          </div>
+          <div>
+            <dt><StatusBadge status="exceeds" /></dt>
+            <dd>ผลล่าสุดของอย่างน้อยหนึ่งจุดเกินเกณฑ์</dd>
+          </div>
+          <div>
+            <dt><StatusBadge status="no-data" /></dt>
+            <dd>เรายังไม่พบผลตรวจ ไม่ได้แปลว่าปลอดภัย</dd>
+          </div>
+        </dl>
+        <p>
+          "ตรวจไม่พบ" รวมถึงค่าที่ต่ำจนเครื่องวัดไม่ได้ จึงไม่ได้แปลว่าเป็นศูนย์
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">เกณฑ์ในน้ำผิวดิน</h2>
+        <table className="card w-full text-left tabular-nums">
+          <tbody className="divide-y">
+            {SUBSTANCES.map((s) => (
+              <tr key={s}>
+                <th scope="row" className="px-4 py-2 font-semibold">{SUBSTANCE_LABEL[s]}</th>
+                <td className="px-4 py-2 text-right">ไม่เกิน {WATER_LIMIT[s]} มก./ล.</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-sm text-muted">
+          เกณฑ์แคดเมียมใช้ค่าสำหรับน้ำที่กระด้างไม่เกิน 100 มก./ล.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">ข้อจำกัด</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>ผลตรวจในแม่น้ำใช้แทนน้ำประปา น้ำบาดาล หรือปลาไม่ได้</li>
+          <li>รายงานไตรมาส 4/2569 บอกแค่รหัสจุด เราเทียบที่ตั้งจากรายงาน ส.ค. 2568</li>
+          <li>สัญลักษณ์บนแผนที่บอกพื้นที่ ไม่ใช่พิกัดเก็บตัวอย่าง</li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">ที่มา</h2>
+        <ul className="space-y-2">
+          {Object.entries(water.sources).map(([id, source]) => (
+            <li key={id}><SourceLine source={source} /></li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  )
+}

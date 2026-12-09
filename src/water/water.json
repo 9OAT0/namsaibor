@@ -1,0 +1,181 @@
+{
+  "checkedOn": "2026-12-09",
+  "sources": {
+    "epo12-water": {"publisher":"สคพ.12","published":"22 พ.ย. 2569","kind":"official","url":"https://epo12.pcd.go.th/th/news/detail/194374"},
+    "epo12-sediment": {"publisher":"สคพ.12","published":"26 พ.ย. 2569","kind":"official","url":"https://epo12.pcd.go.th/th/news/detail/194469"},
+    "epo12-q4": {"publisher":"สคพ.12 รายงานไตรมาส 4/2569","kind":"official","url":"https://epo12.pcd.go.th/th/information/more/161","note":"ที่ตั้งจุดเทียบจากรายงาน ส.ค. 2568"},
+    "mrc-nov": {"publisher":"MRC","published":"26 พ.ย. 2569","kind":"official","url":"https://www.mrcmekong.org/media-releases/mrcs-new-joint-monitoring-to-clarify-mekong-arsenic-levels/2026/"},
+    "mrc-apr": {"publisher":"MRC","published":"29 เม.ย. 2569","kind":"official","url":"https://www.mrcmekong.org/media-releases/pr-29apr26"},
+    "mongabay": {"publisher":"Mongabay","published":"8 พ.ค. 2569","kind":"news","url":"https://news.mongabay.com/2026/05/dangerous-arsenic-levels-detected-in-thailands-mekong-mainstream-for-first-time/"},
+    "dailynews": {"publisher":"เดลินิวส์","published":"17 พ.ย. 2569","kind":"news","url":"https://www.dailynews.co.th/news/6367921/"},
+    "transborder": {"publisher":"สำนักข่าวชายขอบ","published":"20 ต.ค. 2569","kind":"news","url":"https://transbordernews.in.th/home/?p=48066"},
+    "thaipbs": {"publisher":"Thai PBS","published":"20 พ.ย. 2569","kind":"news","url":"https://www.thaipbs.or.th/news/content/573011"},
+    "naewna-nkp": {"publisher":"แนวหน้า","published":"29 พ.ย. 2569","kind":"news","url":"https://www.naewna.com/n/national-news/207140/"},
+    "transborder-nov": {"publisher":"สำนักข่าวชายขอบ","published":"30 พ.ย. 2569","kind":"news","url":"https://transbordernews.in.th/home/?p=48585"},
+    "naewna-nk": {"publisher":"แนวหน้า","published":"2 ธ.ค. 2569","kind":"news","url":"https://www.naewna.com/n/national-news/211633/"},
+    "news1": {"publisher":"News1","published":"2 ธ.ค. 2569","kind":"news","url":"https://news1live.com/detail/1796208149055"},
+    "cloud": {"publisher":"The Cloud","published":"ธ.ค. 2569","kind":"news","url":"https://readthecloud.co/%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%99%E0%B8%B9%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87/"}
+  },
+  "districts": [
+    {"id":"khemarat","name":"เขมราฐ","zone":"ubon","point":{"lat":15.99,"lng":105.08}},
+    {"id":"khong-chiam","name":"โขงเจียม","zone":"ubon","point":{"lat":15.4625,"lng":105.4941}},
+    {"id":"mueang-ubon","name":"เมืองอุบลราชธานี","zone":"ubon","point":{"lat":15.2975,"lng":104.869}},
+    {"id":"phibun","name":"พิบูลมังสาหาร","zone":"ubon","point":{"lat":15.15,"lng":105.23}},
+    {"id":"na-tan","name":"นาตาล","zone":"ubon","point":{"lat":15.929,"lng":105.2569}},
+    {"id":"pho-sai","name":"โพธิ์ไทร","zone":"ubon","point":{"lat":15.7689,"lng":105.3093}},
+    {"id":"kut-khaopun","name":"กุดข้าวปุ้น","zone":"ubon","point":{"lat":15.832,"lng":105.0514}},
+    {"id":"khueang-nai","name":"เขื่องใน","zone":"ubon","point":{"lat":15.3962,"lng":104.5186}},
+    {"id":"don-mot-daeng","name":"ดอนมดแดง","zone":"ubon","point":{"lat":15.36,"lng":105.0}},
+    {"id":"det-udom","name":"เดชอุดม","zone":"ubon","point":{"lat":14.8287,"lng":105.1113}},
+    {"id":"trakan","name":"ตระการพืชผล","zone":"ubon","point":{"lat":15.6009,"lng":105.0644}},
+    {"id":"tan-sum","name":"ตาลสุม","zone":"ubon","point":{"lat":15.42,"lng":105.16}},
+    {"id":"thung-si-udom","name":"ทุ่งศรีอุดม","zone":"ubon","point":{"lat":14.7388,"lng":104.9165}},
+    {"id":"na-chaluai","name":"นาจะหลวย","zone":"ubon","point":{"lat":14.552,"lng":105.2324}},
+    {"id":"na-yia","name":"นาเยีย","zone":"ubon","point":{"lat":15.05,"lng":105.03}},
+    {"id":"nam-khun","name":"น้ำขุ่น","zone":"ubon","point":{"lat":14.5496,"lng":104.8861}},
+    {"id":"nam-yuen","name":"น้ำยืน","zone":"ubon","point":{"lat":14.4427,"lng":105.0405}},
+    {"id":"buntharik","name":"บุณฑริก","zone":"ubon","point":{"lat":14.6708,"lng":105.4025}},
+    {"id":"muang-sam-sip","name":"ม่วงสามสิบ","zone":"ubon","point":{"lat":15.5261,"lng":104.7065}},
+    {"id":"warin","name":"วารินชำราบ","zone":"ubon","point":{"lat":15.12,"lng":104.82}},
+    {"id":"si-mueang-mai","name":"ศรีเมืองใหม่","zone":"ubon","point":{"lat":15.5591,"lng":105.3464}},
+    {"id":"sawang-wirawong","name":"สว่างวีระวงศ์","zone":"ubon","point":{"lat":15.236,"lng":105.055}},
+    {"id":"samrong","name":"สำโรง","zone":"ubon","point":{"lat":14.9594,"lng":104.7886}},
+    {"id":"sirindhorn","name":"สิรินธร","zone":"ubon","point":{"lat":15.06,"lng":105.44}},
+    {"id":"lao-suea-kok","name":"เหล่าเสือโก้ก","zone":"ubon","point":{"lat":15.465,"lng":104.91}},
+    {"id":"loei","name":"เลย","zone":"upstream","point":{"lat":17.898,"lng":101.663}},
+    {"id":"sangkhom","name":"สังคม","zone":"upstream","point":{"lat":18.07,"lng":102.27}},
+    {"id":"nong-khai","name":"เมืองหนองคาย","zone":"upstream","point":{"lat":17.885,"lng":102.745}},
+    {"id":"phon-phisai","name":"โพนพิสัย","zone":"upstream","point":{"lat":18.02,"lng":103.08}},
+    {"id":"bueng-kan","name":"บึงกาฬ","zone":"upstream","point":{"lat":18.365,"lng":103.65}},
+    {"id":"nakhon-phanom","name":"นครพนม","zone":"upstream","point":{"lat":17.41,"lng":104.785}},
+    {"id":"mukdahan","name":"มุกดาหาร","zone":"upstream","point":{"lat":16.45,"lng":104.813}},
+    {"id":"chanuman","name":"ชานุมาน","zone":"upstream","point":{"lat":16.217,"lng":105}}
+  ],
+  "stations": [
+    {"id":"nk01","district":"khong-chiam","river":"แม่น้ำโขง","name":"บ้านเวินบึก ต.โขงเจียม","samples":[
+      {"medium":"water","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-water","values":{"arsenic":"<0.01"}},
+      {"medium":"sediment","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-sediment","values":{"arsenic":"30"}},
+      {"medium":"water","month":"2026-08","period":"5 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"nk02","district":"khemarat","river":"แม่น้ำโขง","name":"ต.นาแวง","samples":[
+      {"medium":"water","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-water","values":{"arsenic":"<0.01"}},
+      {"medium":"sediment","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-sediment","values":{"arsenic":"15"}},
+      {"medium":"water","month":"2026-08","period":"5 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.13","lead":"<0.01","arsenic":"<0.01"}}
+    ]},
+    {"id":"nk03","district":"chanuman","river":"แม่น้ำโขง","name":"ต.ชานุมาน จ.อำนาจเจริญ","samples":[
+      {"medium":"water","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-water","values":{"arsenic":"<0.01"}},
+      {"medium":"sediment","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-sediment","values":{"arsenic":"16"}},
+      {"medium":"water","month":"2026-08","period":"4 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.11","lead":"<0.01","arsenic":"<0.01"}}
+    ]},
+    {"id":"nk04","district":"mukdahan","river":"แม่น้ำโขง","name":"ต.นาสีนวน อ.เมือง จ.มุกดาหาร","samples":[
+      {"medium":"water","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-water","values":{"arsenic":"<0.01"}},
+      {"medium":"sediment","month":"2026-11","period":"3–4 พ.ย. 2569","source":"epo12-sediment","values":{"arsenic":"18"}},
+      {"medium":"water","month":"2026-08","period":"4 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.13","lead":"<0.01","arsenic":"<0.01"}}
+    ]},
+    {"id":"mu01","district":"khong-chiam","river":"แม่น้ำมูล","name":"บ้านท่าแพ ต.โขงเจียม","samples":[
+      {"medium":"water","month":"2026-08","period":"21 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"<0.005","manganese":"<0.10","lead":"<0.01","mercury":"ND","arsenic":"<0.01"}}
+    ]},
+    {"id":"mu02","district":"khong-chiam","river":"แม่น้ำมูล","name":"ใต้เขื่อนปากมูล","samples":[
+      {"medium":"water","month":"2026-08","period":"21 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"<0.01"}}
+    ]},
+    {"id":"mu03","district":"khong-chiam","river":"แม่น้ำมูล","name":"เหนือเขื่อนปากมูล","samples":[
+      {"medium":"water","month":"2026-08","period":"21 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"mu04","district":"phibun","river":"แม่น้ำมูล","name":"สะพานบ้านหลวง ต.พิบูล","samples":[
+      {"medium":"water","month":"2026-08","period":"21 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","mercury":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"mu05","district":"sawang-wirawong","river":"แม่น้ำมูล","name":"สะพานถนนเลี่ยงเมือง ต.ท่าช้าง","samples":[
+      {"medium":"water","month":"2026-08","period":"20 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","mercury":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"mu06","district":"mueang-ubon","river":"แม่น้ำมูล","name":"สะพานเสรีประชาธิปไตย ต.ในเมือง","samples":[
+      {"medium":"water","month":"2026-08","period":"20 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.18","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"mu07","district":"mueang-ubon","river":"แม่น้ำมูล","name":"สะพานถนนวงแหวน ต.แจระแม","samples":[
+      {"medium":"water","month":"2026-08","period":"20 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","mercury":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"mu08","district":"warin","river":"แม่น้ำมูล","name":"จุดบรรจบชี-มูล ต.บุ่งหวาย","samples":[
+      {"medium":"water","month":"2026-08","period":"20 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"ND","mercury":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"ci01","district":"mueang-ubon","river":"แม่น้ำชี","name":"บ้านจานตะโนน ต.หนองบ่อ","samples":[
+      {"medium":"water","month":"2026-08","period":"10 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.17","lead":"<0.01","mercury":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"ci02","district":"khueang-nai","river":"แม่น้ำชี","name":"สะพานบ้านธาตุน้อย ต.ธาตุน้อย","samples":[
+      {"medium":"water","month":"2026-08","period":"10 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.19","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"ld01","district":"phibun","river":"ลำโดมใหญ่","name":"ต.โพธิ์ไทร","samples":[
+      {"medium":"water","month":"2026-08","period":"13 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.14","lead":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"ld02","district":"det-udom","river":"ลำโดมใหญ่","name":"ต.เมืองเดช","samples":[
+      {"medium":"water","month":"2026-08","period":"13 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"0.17","lead":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"ld03","district":"nam-yuen","river":"ลำโดมใหญ่","name":"ต.โดมประดิษฐ์","samples":[
+      {"medium":"water","month":"2026-08","period":"13 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"lsb01","district":"khueang-nai","river":"ลำเซบาย","name":"สะพานบ้านท่าวารี ต.หัวดอน","samples":[
+      {"medium":"water","month":"2026-08","period":"11 ส.ค. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"ND","arsenic":"ND"}}
+    ]},
+    {"id":"mn01","district":"mueang-ubon","river":"ลำมูลน้อย","name":"ซอยท่ากกแห่","samples":[
+      {"medium":"water","month":"2026-09","period":"2 ก.ย. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"mn02","district":"mueang-ubon","river":"ลำมูลน้อย","name":"สะพานถนนสรรพสิทธิ์","samples":[
+      {"medium":"water","month":"2026-09","period":"2 ก.ย. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"mn03","district":"mueang-ubon","river":"ลำมูลน้อย","name":"สะพานถนนเลี่ยงเมือง","samples":[
+      {"medium":"water","month":"2026-09","period":"2 ก.ย. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"mn04","district":"mueang-ubon","river":"ลำมูลน้อย","name":"ข้างมหาวิทยาลัยราชภัฏ ต.แจระแม","samples":[
+      {"medium":"water","month":"2026-09","period":"2 ก.ย. 2569","source":"epo12-q4","values":{"cadmium":"ND","manganese":"<0.10","lead":"<0.01","arsenic":"ND"}}
+    ]},
+    {"id":"loei","district":"loei","river":"แม่น้ำโขง","name":"จ.เลย","samples":[
+      {"medium":"water","month":"2026-09","period":"ส.ค.–ก.ย. 2569","source":"transborder","values":{"arsenic":"exceeds"}},
+      {"medium":"water","month":"2026-04","period":"มี.ค.–เม.ย. 2569","source":"mrc-nov","values":{"arsenic":"within"}},
+      {"medium":"water","month":"2025-09","period":"ก.ค.–ก.ย. 2568","source":"transborder","values":{"arsenic":"0.011–0.015"}}
+    ]},
+    {"id":"sangkhom","district":"sangkhom","river":"แม่น้ำโขง","name":"อ.สังคม จ.หนองคาย","samples":[
+      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.011"}}
+    ]},
+    {"id":"nong-khai","district":"nong-khai","river":"แม่น้ำโขง","name":"อ.เมือง จ.หนองคาย","samples":[
+      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.010"}}
+    ]},
+    {"id":"phon-phisai","district":"phon-phisai","river":"แม่น้ำโขง","name":"อ.โพนพิสัย จ.หนองคาย","samples":[
+      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (แถลง 2 ธ.ค. 2569)","source":"news1","method":"ห้องปฏิบัติการ","values":{"arsenic":"within"}},
+      {"medium":"water","month":"2026-09","period":"ก.ย. 2569","source":"dailynews","values":{"arsenic":"0.012"}}
+    ]},
+    {"id":"friendship-bridge","district":"nong-khai","river":"แม่น้ำโขง","name":"สะพานมิตรภาพไทย–ลาว 1","samples":[
+      {"medium":"water","month":"2026-12","period":"ไม่ระบุวัน (รายงาน 2 ธ.ค. 2569)","source":"naewna-nk","method":"ชุดตรวจพกพา","values":{"arsenic":"0.012"}}
+    ]},
+    {"id":"sangkhom-villages","district":"sangkhom","river":"แม่น้ำโขง","name":"บ้านภูเขาทอง บ้านม่วง บ้านผาตั้ง","samples":[
+      {"medium":"water","month":"2026-11","period":"ไม่ระบุวัน (รายงาน 26 พ.ย. 2569)","source":"transborder-nov","method":"ห้องปฏิบัติการ","values":{"arsenic":"0.006"}}
+    ]},
+    {"id":"khrok-nio","district":"loei","river":"แม่น้ำโขง","name":"บ้านครกนิ้ว","samples":[
+      {"medium":"water","month":"2026-11","period":"ไม่ระบุวัน (รายงาน 20 พ.ย. 2569)","source":"thaipbs","values":{"arsenic":"0.013"}}
+    ]},
+    {"id":"bueng-kan","district":"bueng-kan","river":"แม่น้ำโขง","name":"จ.บึงกาฬ","samples":[
+      {"medium":"water","month":"2026-09","period":"ส.ค.–ก.ย. 2569","source":"transborder","values":{"arsenic":"exceeds"}}
+    ]},
+    {"id":"nakhon-phanom","district":"nakhon-phanom","river":"แม่น้ำโขง","name":"จ.นครพนม","samples":[
+      {"medium":"water","month":"2026-11","period":"23 พ.ย. 2569","source":"naewna-nkp","values":{"arsenic":"within"}},
+      {"medium":"water","month":"2026-09","period":"ส.ค.–ก.ย. 2569","source":"transborder","values":{"arsenic":"exceeds"}},
+      {"medium":"water","month":"2026-04","period":"มี.ค.–เม.ย. 2569","source":"mrc-nov","values":{"arsenic":"within"}}
+    ]}
+  ],
+  "events": [
+    {"date":"2 ธ.ค. 2569","place":"หนองคาย","title":"จังหวัดแถลงว่าผลแล็บน้ำโขงไม่เกินเกณฑ์","detail":"ผู้ว่าฯ ระบุด้วยว่า 17 คนที่พบสารหนูเกินค่าอ้างอิง ตรวจร่างกายละเอียดแล้วปกติ ผลนี้ต่างจากชุดตรวจพกพาในวันเดียวกัน","source":"news1"},
+    {"date":"2 ธ.ค. 2569","place":"หนองคาย","title":"ชุดตรวจพกพาพบสารหนู 0.012 มก./ล.","detail":"สวทช. ตรวจที่สะพานมิตรภาพไทย–ลาว 1 เกินเกณฑ์เล็กน้อย จังหวัดเพิ่มการตรวจเป็นทุกสัปดาห์","source":"naewna-nk"},
+    {"date":"1 ธ.ค. 2569","place":"เวียงจันทน์ สปป.ลาว","title":"น้ำโขง 4 จุดมีสารหนูเกินเกณฑ์เล็กน้อย","detail":"ทางการลาวไม่เปิดเผยตัวเลข และเตือนไม่ให้ดื่มหรือทำอาหารด้วยน้ำดิบ","source":"cloud"},
+    {"date":"28 พ.ย. 2569","place":"นครพนม","title":"น้ำ ดิน และปลาอยู่ในเกณฑ์สารหนูทุกตัวอย่าง","detail":"เก็บ 3 จุดเมื่อ 23 พ.ย. ส่วนการตรวจปัสสาวะพบ 10 จาก 159 คนสูงกว่าค่าอ้างอิง","source":"naewna-nkp"},
+    {"date":"26 พ.ย. 2569","place":"เลย หนองคาย","title":"น้ำ 10 หมู่บ้านมีสารหนู 0.006 มก./ล.","detail":"ผลแล็บที่ WWF ส่งตรวจ ต่ำกว่าเกณฑ์ทุกจุด","source":"transborder-nov"},
+    {"date":"26 พ.ย. 2569","place":"ไทย–ลาว","title":"MRC เปิดเผยการตรวจร่วมไทย–ลาว","detail":"เก็บตัวอย่างระหว่าง 16–27 พ.ย. โดยคาดว่าผลจะออกต้นเดือน ธ.ค. 2569","source":"mrc-nov","pending":true},
+    {"date":"20 พ.ย. 2569","place":"เลย","title":"บ้านครกนิ้วพบสารหนู 0.013 มก./ล.","detail":"เป็นวันที่ข่าวรายงาน จุดอื่นในจังหวัดส่วนใหญ่ต่ำกว่าเกณฑ์","source":"thaipbs"},
+    {"date":"17 พ.ย. 2569","place":"หนองคาย","title":"พบ 17 คนมีสารหนูในปัสสาวะเกินค่าอ้างอิง","detail":"จากกลุ่มเสี่ยงปานกลางถึงสูง 177 คนที่ส่งตรวจ ทั้ง 17 คนถูกส่งต่อไปตรวจเพิ่มที่โรงพยาบาล","source":"dailynews"},
+    {"date":"3–4 พ.ย. 2569","place":"อุบลฯ อำนาจเจริญ มุกดาหาร","title":"ตะกอนดินแม่น้ำโขงมีสารหนู 15–30 มก./กก.","detail":"ยังต่ำกว่าระดับไม่ปลอดภัย 33 มก./กก. แต่เกินค่าปกป้องสัตว์หน้าดิน 10 มก./กก. ทุกจุด โขงเจียมสูงสุดที่ 30","source":"epo12-sediment"},
+    {"date":"3–4 พ.ย. 2569","place":"อุบลฯ อำนาจเจริญ มุกดาหาร","title":"น้ำโขงทั้ง 4 จุดมีสารหนูต่ำกว่า 0.01 มก./ล.","detail":"สองจุดอยู่ในอุบลฯ คือ ต.นาแวง อ.เขมราฐ และ ต.โขงเจียม อ.โขงเจียม","source":"epo12-water"},
+    {"date":"ก.ย. 2569","place":"หนองคาย","title":"สารหนูในน้ำโขง 0.010–0.012 มก./ล.","detail":"ผลตรวจ 3 อำเภอ เกินเกณฑ์ 2 แห่งคือสังคมและโพนพิสัย ส่วนอำเภอเมืองเท่ากับเกณฑ์พอดี","source":"dailynews"},
+    {"date":"ส.ค.–ก.ย. 2569","place":"อุบลฯ","title":"แม่น้ำและลำน้ำใน 9 อำเภอของอุบลฯ ไม่เกินเกณฑ์สารหนู","detail":"แม่น้ำโขง มูล ชี ลำโดมใหญ่ ลำเซบาย และลำมูลน้อย ส่วนใหญ่ตรวจไม่พบ ที่เหลือต่ำกว่า 0.01 มก./ล.","source":"epo12-q4"},
+    {"date":"ส.ค. 2569","place":"เลย หนองคาย บึงกาฬ","title":"สารหนูในน้ำโขง 0.012–0.045 มก./ล.","detail":"เป็นช่วงค่ารวมของ 3 จังหวัดตามที่ MRC รายงาน ส่วนสำนักข่าวชายขอบรายงานเดือนเดียวกันเป็น 0.017–0.045","source":"mrc-nov"},
+    {"date":"มี.ค. 2569","place":"ภาคเหนือของไทย","title":"สารหนูในตะกอนดินแม่น้ำโขง 73–296 มก./กก.","detail":"ผลตรวจ 3 สถานีของกรมควบคุมมลพิษ สูงกว่าระดับอันตราย 33 มก./กก. ค่านี้เป็นตะกอนดิน เทียบกับเกณฑ์ในน้ำไม่ได้","source":"mongabay"},
+    {"date":"6 ก.พ. 2569","place":"บ่อแก้ว สปป.ลาว","title":"สารหนูในน้ำเกินเกณฑ์หนึ่งครั้ง","detail":"การตรวจซ้ำช่วงปลาย ก.พ. ถึง มี.ค. กลับมาอยู่ในเกณฑ์","source":"mrc-apr"}
+  ]
+}

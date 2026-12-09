@@ -1,0 +1,80 @@
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { NotFound } from '~/components/NotFound'
+import { SourceLine } from '~/components/Source'
+import { StatusBadge } from '~/components/Status'
+import {
+  MEDIUM_LABEL,
+  SUBSTANCE_LABEL,
+  findDistrict,
+  formatLimit,
+  formatValue,
+  stationResults,
+  valueNote,
+  verdict,
+  water,
+} from '~/water/water'
+
+export const Route = createFileRoute('/site/$siteId')({
+  beforeLoad: ({ params }) => {
+    if (!water.stations.some((s) => s.id === params.siteId)) throw notFound()
+  },
+  head: ({ params }) => {
+    const station = water.stations.find((s) => s.id === params.siteId)
+    return { meta: [{ title: `${station?.name ?? 'ไม่พบจุดตรวจ'} | น้ำใสบ่` }] }
+  },
+  component: SitePage,
+  notFoundComponent: () => <NotFound>ไม่พบจุดตรวจนี้</NotFound>,
+})
+
+function SitePage() {
+  const { siteId } = Route.useParams()
+  const station = water.stations.find((s) => s.id === siteId)
+  const district = findDistrict(station?.district)
+  if (!station || !district) return null
+  const results = stationResults(station)
+
+  return (
+    <article className="wrap max-w-2xl space-y-6 py-6">
+      <header className="space-y-1">
+        <Link
+          to="/district/$districtId"
+          params={{ districtId: district.id }}
+          className="link inline-block py-2 text-sm"
+        >
+          กลับไป{district.name}
+        </Link>
+        <h1 className="text-3xl font-bold">{station.name}</h1>
+        <p className="text-lg text-muted">
+          {station.river} · {district.name}
+        </p>
+      </header>
+      {station.samples.map((sample) => (
+        <section key={sample.medium + sample.period} className="card space-y-2">
+          <h2 className="text-xl font-bold">{MEDIUM_LABEL[sample.medium]}</h2>
+          <p className="text-muted">เก็บตัวอย่าง {sample.period}
+            {sample.method && ` · ${sample.method}`}
+          </p>
+          <ul className="divide-y">
+            {results
+              .filter((r) => r.medium === sample.medium && r.period === sample.period)
+              .map((result) => (
+                <li
+                  key={result.substance}
+                  className="flex flex-wrap items-center justify-between gap-x-4 py-3"
+                >
+                  <div>
+                    <h3 className="font-semibold">{SUBSTANCE_LABEL[result.substance]}</h3>
+                    <p className="tabular-nums">{formatValue(result)}</p>
+                    <p className="text-sm text-muted">{formatLimit(result)}</p>
+                    {valueNote(result) && <p className="text-sm">{valueNote(result)}</p>}
+                  </div>
+                  <StatusBadge status={verdict(result)} />
+                </li>
+              ))}
+          </ul>
+          <SourceLine source={water.sources[sample.source]} />
+        </section>
+      ))}
+    </article>
+  )
+}
