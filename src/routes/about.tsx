@@ -68,8 +68,10 @@ function About() {
           </tbody>
         </table>
         <p className="text-sm text-muted">
-          เกณฑ์แคดเมียมใช้ค่าสำหรับน้ำที่กระด้างไม่เกิน 100 มก./ล.
+          ใช้กับแหล่งน้ำประเภทที่ 2–4 เกณฑ์แคดเมียมใช้ค่าสำหรับน้ำที่กระด้างไม่เกิน 100 มก./ล.
+          ถ้ากระด้างกว่านั้น เกณฑ์คือ 0.05 มก./ล.
         </p>
+        <SourceLine source={water.sources['std-surface']} />
       </section>
 
       <section className="space-y-3">
@@ -87,8 +89,12 @@ function About() {
           </tbody>
         </table>
         <p className="text-sm text-muted">
-          ตามมาตรฐานคุณภาพตะกอนดินในแหล่งน้ำผิวดินที่ สคพ.12 ระบุในภาพประกอบรายงาน
-          ค่านี้ใช้ประเมินสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน
+          ค่า {SEDIMENT_PROTECTIVE} มก./กก. น้ำหนักแห้ง เป็นมาตรฐานตามประกาศ
+          ค่านี้ใช้ปกป้องสัตว์หน้าดิน ไม่ใช่เกณฑ์สุขภาพคน และประกาศไม่ได้กำหนดค่าสารหนูเพื่อปกป้องคนผ่านห่วงโซ่อาหาร
+        </p>
+        <SourceLine source={water.sources['std-sediment']} />
+        <p className="text-sm text-muted">
+          ค่า {SEDIMENT_UNSAFE} มก./กก. ไม่อยู่ในประกาศ เป็นระดับที่ สคพ.12 ใช้ในรายงานตะกอนดิน
         </p>
         <SourceLine source={water.sources['epo12-sediment']} />
       </section>

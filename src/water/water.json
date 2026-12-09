@@ -3,6 +3,8 @@
   "sources": {
     "epo12-water": {"publisher":"สคพ.12","published":"22 พ.ย. 2569","kind":"official","url":"https://epo12.pcd.go.th/th/news/detail/194374"},
     "epo12-sediment": {"publisher":"สคพ.12","published":"26 พ.ย. 2569","kind":"official","url":"https://epo12.pcd.go.th/th/news/detail/194469"},
+    "std-surface": {"publisher":"ประกาศคณะกรรมการสิ่งแวดล้อมแห่งชาติ ฉบับที่ 8 (พ.ศ. 2537)","published":"24 ก.พ. 2537","kind":"official","url":"https://www.pcd.go.th/laws/4168/","note":"ราชกิจจานุเบกษา เล่ม 111 ตอนที่ 16 ง"},
+    "std-sediment": {"publisher":"ประกาศคณะกรรมการสิ่งแวดล้อมแห่งชาติ เรื่อง มาตรฐานคุณภาพตะกอนดินในแหล่งน้ำผิวดิน พ.ศ. 2565","published":"5 ม.ค. 2566","kind":"official","url":"https://ratchakitcha.soc.go.th/documents/17235652.pdf","note":"ราชกิจจานุเบกษา เล่ม 140 ตอนพิเศษ 3 ง หน้า 18–19"},
     "epo12-q4": {"publisher":"สคพ.12 รายงานไตรมาส 4/2569","kind":"official","url":"https://epo12.pcd.go.th/th/information/more/161","note":"ที่ตั้งจุดเทียบจากรายงาน ส.ค. 2568"},
     "mrc-nov": {"publisher":"MRC","published":"26 พ.ย. 2569","kind":"official","url":"https://www.mrcmekong.org/media-releases/mrcs-new-joint-monitoring-to-clarify-mekong-arsenic-levels/2026/"},
     "mrc-apr": {"publisher":"MRC","published":"29 เม.ย. 2569","kind":"official","url":"https://www.mrcmekong.org/media-releases/pr-29apr26"},
