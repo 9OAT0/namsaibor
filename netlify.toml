@@ -1,0 +1,3 @@
+[build]
+  command = "echo '== test' && npx vitest run && echo '== vite build' && npx vite build && echo '== typecheck' && npx tsc --noEmit --pretty false"
+  publish = "dist"
