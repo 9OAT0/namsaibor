@@ -55,7 +55,7 @@ export function DistrictMap({
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | <a href="https://www.openstreetmap.org/fixthemap">แจ้งแผนที่ผิด</a>',
       }).addTo(map)
       setLoaded({ L, map, boundaries: geo.default as unknown as FeatureCollection })
     }
