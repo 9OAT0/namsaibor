@@ -223,10 +223,16 @@ export function summarize(district: District, medium: Medium) {
   const latest = districtStations(district)
     .flatMap((station) => latestResults(station, medium))
     .sort((a, b) => b.month.localeCompare(a.month))
+  const tested = new Set<Station>()
+  const exceeding = new Set<Station>()
   const checks = SUBSTANCES.flatMap((substance) => {
     const matching = latest.filter((r) => r.substance === substance)
     const confirmed = matching.filter((r) => r.method !== 'ชุดตรวจพกพา')
     const deciding = confirmed.length > 0 ? confirmed : matching
+    for (const r of deciding) {
+      tested.add(r.station)
+      if (verdict(r) === 'exceeds') exceeding.add(r.station)
+    }
     const worstStatus = worst(deciding.map(verdict))
     const basis = deciding.find((r) => verdict(r) === worstStatus)
     const other = matching.find((r) => verdict(r) !== worstStatus)
@@ -250,6 +256,8 @@ export function summarize(district: District, medium: Medium) {
     status,
     checks,
     flagged: checks.filter((c) => c.status === status).map((c) => c.label),
+    tested: tested.size,
+    exceeding: exceeding.size,
   }
 }
 

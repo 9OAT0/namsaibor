@@ -103,6 +103,12 @@ describe('summarize', () => {
     expect(summarize(district('khong-chiam'), 'sediment').status).toBe('exceeds')
   })
 
+  test('counts the stations behind the status', () => {
+    const { tested, exceeding } = summarize(district('khong-chiam'), 'sediment')
+    expect({ tested, exceeding }).toEqual({ tested: 1, exceeding: 1 })
+    expect(summarize(district('khong-chiam'), 'water').exceeding).toBe(0)
+  })
+
   test('districts without stations have no data', () => {
     expect(summarize(district('na-chaluai'), 'water').status).toBe('no-data')
   })

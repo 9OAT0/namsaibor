@@ -97,13 +97,18 @@ function AnswerRow({
   status,
   label,
   answer,
-  months = [],
+  summary,
+  note,
+  countStations,
 }: {
   status: Status
   label: string
   answer: string
-  months?: string[]
+  summary?: Summary
+  note?: string
+  countStations?: boolean
 }) {
+  const months = summary?.checks.map((check) => check.month).sort() ?? []
   const [first, last] = [months[0], months[months.length - 1]]
   return (
     <li className="flex items-start gap-3 py-4">
@@ -113,8 +118,13 @@ function AnswerRow({
       <div>
         <p className="text-muted">{label}</p>
         <p className="font-display text-2xl leading-snug font-medium">{answer}</p>
-        {first && (
+        {note && <p>{note}</p>}
+        {summary && first && (
           <p className="text-sm text-muted">
+            {countStations &&
+              (summary.exceeding > 0
+                ? `เกินใน ${summary.exceeding} จาก ${summary.tested} จุดที่ตรวจ · `
+                : `ตรวจ ${summary.tested} จุด · `)}
             ผลของ {[...new Set([first, last])].map(formatMonth).join(' ถึง ')}
             {isStale(first) && (
               <strong className="text-watch">
@@ -178,7 +188,13 @@ export function DistrictSummary({ district }: { district: District }) {
               status={summary.status}
               label={MEDIUM_LABEL[medium]}
               answer={sentence(summary, medium)}
-              months={summary.checks.map((check) => check.month).sort()}
+              summary={summary}
+              countStations={district.zone === 'ubon'}
+              note={
+                medium === 'sediment' && summary.status === 'exceeds'
+                  ? 'สัตว์หน้าดินคือสัตว์ที่อยู่ก้นแม่น้ำ เช่น หอย ผลนี้บอกไม่ได้ว่าปลากินได้หรือไม่'
+                  : undefined
+              }
             />
           ))}
           <AnswerRow status="no-data" label="ปลาและน้ำประปา" answer="ยังไม่พบผลตรวจ" />

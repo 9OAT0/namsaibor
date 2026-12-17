@@ -1,4 +1,4 @@
-import { Await, Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { Await, Link, createFileRoute, notFound, useRouter } from '@tanstack/react-router'
 import { Suspense } from 'react'
 import { DistrictSummary } from '~/components/DistrictSummary'
 import { PageBand } from '~/components/River'
@@ -14,7 +14,7 @@ export const Route = createFileRoute('/district/$districtId')({
     const groundwater = district.zone === 'ubon'
         ? getUbonWells().catch(() => ({ kind: 'unavailable' as const }))
         : undefined
-    return { district, groundwater }
+    return { district, groundwater, loadedAt: Date.now() }
   },
   staleTime: 60 * 60 * 1000,
   head: ({ loaderData }) => ({
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/district/$districtId')({
 })
 
 function DistrictPage() {
-  const { district, groundwater } = Route.useLoaderData()
+  const { district, groundwater, loadedAt } = Route.useLoaderData()
   const stations = districtStations(district)
   return (
     <article>
@@ -69,7 +69,7 @@ function DistrictPage() {
         {groundwater && (
           <section className="space-y-3">
             <h2 className="text-2xl">แมงกานีสและเหล็กในน้ำบาดาล</h2>
-            <Suspense fallback={<p className="sheet">กำลังดึงข้อมูลน้ำบาดาล</p>}>
+            <Suspense key={loadedAt} fallback={<p className="sheet">กำลังดึงข้อมูลน้ำบาดาล</p>}>
               <Await promise={groundwater}>
                 {(data) => <Groundwater data={data} district={district.name} />}
               </Await>
@@ -97,13 +97,19 @@ function Groundwater({
   data: Awaited<ReturnType<typeof getUbonWells>>
   district: string
 }) {
+  const router = useRouter()
   const wells =
     data.kind === 'ok' ? data.wells.filter((w) => w.district === district) : []
 
   return (
     <>
       {data.kind === 'unavailable' ? (
-        <p className="sheet">ดึงข้อมูลจาก data.go.th ไม่ได้ในตอนนี้</p>
+        <p className="sheet">
+          ดึงข้อมูลน้ำบาดาลไม่ได้ในตอนนี้{' '}
+          <button type="button" onClick={() => router.invalidate()} className="link cursor-pointer py-1">
+            ลองใหม่
+          </button>
+        </p>
       ) : wells.length === 0 ? (
         <p className="sheet">ไม่มีบ่อของอำเภอนี้ในชุดข้อมูล</p>
       ) : (
