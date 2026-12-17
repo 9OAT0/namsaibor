@@ -15,6 +15,11 @@ export const Route = createFileRoute('/about')({
   component: About,
 })
 
+const REPORT_URL = `https://github.com/9OAT0/namsaibor/issues/new?${new URLSearchParams({
+  title: 'แจ้งข้อมูลผิด: ',
+  body: 'อำเภอหรือหน้าที่ผิด:\n\nข้อมูลที่ถูกต้อง:\n\nลิงก์แหล่งที่มา:\n',
+})}`
+
 function About() {
   return (
     <article className="wrap max-w-2xl space-y-8 py-6">
@@ -114,6 +119,19 @@ function About() {
           <li>รายงานไตรมาส 4/2569 บอกแค่รหัสจุด เราเทียบที่ตั้งจากรายงาน ส.ค. 2568</li>
           <li>สัญลักษณ์บนแผนที่บอกพื้นที่ ไม่ใช่พิกัดเก็บตัวอย่าง</li>
         </ul>
+      </section>
+
+      <section id="report" className="space-y-3">
+        <h2 className="text-xl font-semibold">แจ้งข้อมูลผิด</h2>
+        <div className="card space-y-2">
+          <p>ถ้าเจอตัวเลข วันที่ หรือจุดตรวจที่ผิด แจ้งได้พร้อมลิงก์แหล่งที่มา</p>
+          <a href={REPORT_URL} target="_blank" rel="noreferrer" className="link inline-block py-1">
+            แจ้งผ่าน GitHub Issues
+          </a>
+          <p className="text-sm text-muted">
+            ต้องมีบัญชี GitHub และทุกคนอ่านข้อความได้ อย่าใส่ข้อมูลส่วนตัว
+          </p>
+        </div>
       </section>
 
       <section className="space-y-3">

@@ -66,7 +66,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <footer className="wrap mt-8 border-t py-6 text-sm text-muted">
           ผลตรวจใช้ได้เฉพาะจุดและวันที่เก็บตัวอย่าง ข้อมูล ณ {formatDate(water.checkedOn)}{' '}
           ไม่ใช่เว็บของหน่วยงานรัฐ และไม่ใช่คำแนะนำทางการแพทย์
-          <p className="mt-2">ดูแลโดย 9OAT0</p>
+          <p className="mt-2">
+            ดูแลโดย 9OAT0 ·{' '}
+            <Link to="/about" hash="report" className="link py-1">
+              แจ้งข้อมูลผิด
+            </Link>
+          </p>
         </footer>
         <TanStackRouterDevtools position="bottom-right" />
         <Scripts />
