@@ -1,4 +1,4 @@
-import { DrinkingNote } from './DrinkingNote'
+import type { ReactNode } from 'react'
 import { StatusIcon } from './Status'
 import {
   MEDIA,
@@ -99,32 +99,46 @@ function dateLabel({ checks }: Summary) {
   return 'เก็บหรือประกาศ'
 }
 
+function note(medium: Medium, status: Status) {
+  if (medium === 'water' && status !== 'no-data') {
+    return (
+      <>
+        <strong>{status === 'within' ? 'ไม่ได้แปลว่าดื่มได้' : 'ผลนี้ไม่ใช่ผลของน้ำดื่ม'}</strong>{' '}
+        การต้มไม่กำจัดสารหนู
+      </>
+    )
+  }
+  if (medium === 'sediment' && status === 'exceeds') {
+    return 'สัตว์หน้าดินคือสัตว์ที่อยู่ก้นแม่น้ำ เช่น หอย ผลนี้บอกไม่ได้ว่าปลากินได้หรือไม่'
+  }
+}
+
 function AnswerRow({
   status,
   label,
   answer,
   summary,
-  note,
+  children,
   countStations,
 }: {
   status: Status
   label: string
   answer: string
   summary?: Summary
-  note?: string
+  children?: ReactNode
   countStations?: boolean
 }) {
   const months = summary?.checks.map((check) => check.month).sort() ?? []
   const [first, last] = [months[0], months[months.length - 1]]
   return (
-    <li className="flex items-start gap-3 py-4">
+    <li className="flex items-start gap-3 py-3 sm:py-4">
       <span className="mt-1 [&_svg]:size-8">
         <StatusIcon status={status} />
       </span>
       <div>
         <p className="text-muted">{label}</p>
         <p className="font-display text-2xl leading-snug font-medium">{answer}</p>
-        {note && <p>{note}</p>}
+        {children && <p>{children}</p>}
         {summary && first && (
           <p className="text-sm text-muted">
             {countStations &&
@@ -187,6 +201,11 @@ export function DistrictSummary({ district }: { district: District }) {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
+        {district.zone === 'upstream' && (
+          <p>
+            <strong>พื้นที่นี้อยู่นอกอุบลฯ</strong> ใช้ดูสถานการณ์เหนือน้ำ ไม่ใช่ผลของอำเภอในอุบลฯ
+          </p>
+        )}
         <ul className="divide-y border-y-2 border-y-ink">
           {summaries.map(({ medium, summary }) => (
             <AnswerRow
@@ -196,16 +215,12 @@ export function DistrictSummary({ district }: { district: District }) {
               answer={sentence(summary, medium)}
               summary={summary}
               countStations={district.zone === 'ubon'}
-              note={
-                medium === 'sediment' && summary.status === 'exceeds'
-                  ? 'สัตว์หน้าดินคือสัตว์ที่อยู่ก้นแม่น้ำ เช่น หอย ผลนี้บอกไม่ได้ว่าปลากินได้หรือไม่'
-                  : undefined
-              }
-            />
+            >
+              {note(medium, summary.status)}
+            </AnswerRow>
           ))}
           <AnswerRow status="no-data" label="ปลาและน้ำประปา" answer="ยังไม่พบผลตรวจ" />
         </ul>
-        <DrinkingNote />
       </section>
       {known.map(({ medium, summary }) => (
         <Details key={medium} medium={medium} summary={summary} />

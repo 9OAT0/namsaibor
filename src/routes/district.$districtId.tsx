@@ -33,9 +33,9 @@ function DistrictPage() {
         <Link to="/" search={{ district: district.id }} className="inline-block py-2 underline underline-offset-4">
           กลับไปแผนที่
         </Link>
-        <h1 className="text-5xl leading-tight">{district.name}</h1>
+        <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-tight">{district.name}</h1>
       </PageBand>
-      <div className="wrap max-w-3xl space-y-10 py-8">
+      <div className="wrap max-w-3xl space-y-10 py-5 sm:py-8">
         <DistrictSummary district={district} />
 
         {stations.length > 0 && (

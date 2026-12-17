@@ -55,7 +55,7 @@ export function RiverArt() {
 
 export function PageBand({ children }: { children: ReactNode }) {
   return (
-    <header className="relative isolate overflow-hidden bg-kram pt-5 pb-14 text-white">
+    <header className="relative isolate overflow-hidden bg-kram pt-2 pb-11 text-white sm:pt-5 sm:pb-14">
       <div className="wrap max-w-3xl space-y-1">{children}</div>
       <svg
         viewBox="0 0 1200 40"
