@@ -1,5 +1,5 @@
 import { DrinkingNote } from './DrinkingNote'
-import { StatusIcon, StatusRing } from './Status'
+import { StatusIcon } from './Status'
 import {
   MEDIA,
   MEDIUM_LABEL,
@@ -14,6 +14,7 @@ import {
   type District,
   type Medium,
   type Result,
+  type Status,
 } from '~/water/water'
 
 type Summary = ReturnType<typeof summarize>
@@ -58,13 +59,13 @@ export function LimitBar({ result, status }: { result: Result; status: Check['st
   if (result.value.kind !== 'measured') return null
   const share = result.value.upper / limitOf(result.medium, result.substance)
   return (
-    <span className="relative mt-2 block h-1.5 rounded-full bg-line" aria-hidden="true">
+    <span className="relative mt-2 block h-2 bg-line" aria-hidden="true">
       <span
-        className={`absolute inset-y-0 left-0 rounded-full ${status === 'exceeds' ? 'bg-exceeds' : 'bg-within'}`}
+        className={`absolute inset-y-0 left-0 ${status === 'exceeds' ? 'bg-exceeds' : 'bg-within'}`}
         style={{ width: `${(Math.min(share, BAR_MAX) / BAR_MAX) * 100}%` }}
       />
       <span
-        className="absolute -inset-y-1 w-0.5 rounded-full bg-ink"
+        className="absolute -inset-y-1 w-0.5 bg-ink"
         style={{ left: `${(1 / BAR_MAX) * 100}%` }}
       />
     </span>
@@ -76,14 +77,14 @@ function SubstanceRow({ check }: { check: Check }) {
     <li className="py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-medium">{check.label}</p>
+          <p className="font-semibold">{check.label}</p>
           <p className="text-sm text-muted">
             {basis(check)}
             {isStale(check.month) && <strong className="text-watch"> · {STALE_LABEL}</strong>}
           </p>
         </div>
-        <div className="shrink-0 text-right">
-          <p className="font-medium tabular-nums">{formatValue(check.result)}</p>
+        <div className="max-w-[60%] shrink-0 text-right">
+          <p className="text-lg font-semibold tabular-nums">{formatValue(check.result)}</p>
           <p className="text-xs text-muted">{formatLimit(check.result)}</p>
         </div>
       </div>
@@ -92,31 +93,55 @@ function SubstanceRow({ check }: { check: Check }) {
   )
 }
 
-function MediumCard({ district, medium }: { district: District; medium: Medium }) {
-  const summary = summarize(district, medium)
+function AnswerRow({
+  status,
+  label,
+  answer,
+  months = [],
+}: {
+  status: Status
+  label: string
+  answer: string
+  months?: string[]
+}) {
+  const [first, last] = [months[0], months[months.length - 1]]
   return (
-    <section className="card">
-      <header className="flex items-center gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface [&_svg]:size-7">
-          <StatusIcon status={summary.status} />
-        </span>
-        <div>
-          <p className="text-sm text-muted">{MEDIUM_LABEL[medium]}</p>
-          <p className="text-lg leading-snug font-medium">{sentence(summary, medium)}</p>
-        </div>
-      </header>
-      {summary.checks.length > 0 && (
-        <ul className="mt-2 divide-y">
-          {summary.checks.map((check) => (
-            <SubstanceRow key={check.label} check={check} />
-          ))}
-        </ul>
-      )}
+    <li className="flex items-start gap-3 py-4">
+      <span className="mt-1 [&_svg]:size-8">
+        <StatusIcon status={status} />
+      </span>
+      <div>
+        <p className="text-muted">{label}</p>
+        <p className="font-display text-2xl leading-snug font-medium">{answer}</p>
+        {first && (
+          <p className="text-sm text-muted">
+            ผลของ {[...new Set([first, last])].map(formatMonth).join(' ถึง ')}
+            {isStale(first) && (
+              <strong className="text-watch">
+                {' '}· {isStale(last) ? STALE_LABEL : `บางผล${STALE_LABEL}`}
+              </strong>
+            )}
+          </p>
+        )}
+      </div>
+    </li>
+  )
+}
+
+function Details({ medium, summary }: { medium: Medium; summary: Summary }) {
+  return (
+    <section>
+      <h3 className="font-display text-2xl font-medium">{MEDIUM_LABEL[medium]}</h3>
+      <ul className="mt-3 divide-y border-t-2 border-t-ink">
+        {summary.checks.map((check) => (
+          <SubstanceRow key={check.label} check={check} />
+        ))}
+      </ul>
       {summary.checks.map((check) => {
         const kit = overruledKit(check)
         return (
           kit && (
-            <p key={check.label} className="mt-2 rounded-2xl bg-surface px-3 py-2 text-sm font-medium">
+            <p key={check.label} className="border-t py-3 text-sm font-semibold">
               {check.label}: ชุดตรวจพกพาพบว่า{STATUS_LABEL[kit.status]}{' '}
               แต่สถานะใช้ผลห้องปฏิบัติการ เพราะแม่นยำกว่า
             </p>
@@ -128,32 +153,41 @@ function MediumCard({ district, medium }: { district: District; medium: Medium }
 }
 
 export function DistrictSummary({ district }: { district: District }) {
-  return (
-    <div className="space-y-4">
-      {MEDIA.map((medium) => (
-        <MediumCard key={medium} district={district} medium={medium} />
-      ))}
-      <section className="card flex items-center gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface [&_svg]:size-7">
+  const summaries = MEDIA.map((medium) => ({ medium, summary: summarize(district, medium) }))
+  const known = summaries.filter(({ summary }) => summary.checks.length > 0)
+  if (known.length === 0) {
+    return (
+      <section className="sheet flex items-start gap-3">
+        <span className="mt-1 [&_svg]:size-8">
           <StatusIcon status="no-data" />
         </span>
         <div>
-          <p className="text-sm text-muted">ปลาและน้ำประปา</p>
-          <p className="text-lg font-medium">ยังไม่พบผลตรวจ</p>
+          <p className="font-display text-2xl font-medium">ยังไม่พบผลตรวจของอำเภอนี้</p>
+          <p>ทั้งน้ำในแม่น้ำ ตะกอนดิน ปลา และน้ำประปา ไม่ได้แปลว่าปลอดภัย</p>
         </div>
       </section>
-      <DrinkingNote />
-    </div>
-  )
-}
-
-export function DistrictHero({ district }: { district: District }) {
-  const { status } = summarize(district, 'water')
+    )
+  }
   return (
-    <div className="flex flex-col items-center gap-1 py-2 text-center">
-      <StatusRing status={status} />
-      <p className="mt-2 text-sm text-muted">น้ำในแม่น้ำ</p>
-      <p className="text-3xl">{STATUS_LABEL[status]}</p>
+    <div className="space-y-10">
+      <section className="space-y-4">
+        <ul className="divide-y border-y-2 border-y-ink">
+          {summaries.map(({ medium, summary }) => (
+            <AnswerRow
+              key={medium}
+              status={summary.status}
+              label={MEDIUM_LABEL[medium]}
+              answer={sentence(summary, medium)}
+              months={summary.checks.map((check) => check.month).sort()}
+            />
+          ))}
+          <AnswerRow status="no-data" label="ปลาและน้ำประปา" answer="ยังไม่พบผลตรวจ" />
+        </ul>
+        <DrinkingNote />
+      </section>
+      {known.map(({ medium, summary }) => (
+        <Details key={medium} medium={medium} summary={summary} />
+      ))}
     </div>
   )
 }

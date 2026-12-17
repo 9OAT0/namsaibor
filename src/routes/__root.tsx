@@ -42,28 +42,28 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <div>
           <nav className="wrap flex items-center gap-x-6 py-3">
-            <Link to="/" className="mr-auto py-2 text-2xl font-semibold">
+            <Link to="/" className="mr-auto py-2 font-display text-2xl font-medium">
               น้ำใสบ่
             </Link>
             <Link
               to="/news"
               className="py-2"
               activeOptions={{ includeSearch: false }}
-              activeProps={{ className: 'font-semibold underline underline-offset-8' }}
+              activeProps={{ className: 'font-semibold underline decoration-pun decoration-4 underline-offset-8' }}
             >
               ข่าว
             </Link>
             <Link
               to="/about"
               className="py-2"
-              activeProps={{ className: 'font-semibold underline underline-offset-8' }}
+              activeProps={{ className: 'font-semibold underline decoration-pun decoration-4 underline-offset-8' }}
             >
               เกี่ยวกับ
             </Link>
           </nav>
         </div>
         <main>{children}</main>
-        <footer className="wrap mt-8 border-t py-6 text-sm text-muted">
+        <footer className="wrap mt-8 border-t-2 border-ink py-6 text-sm text-muted">
           ผลตรวจใช้ได้เฉพาะจุดและวันที่เก็บตัวอย่าง ข้อมูล ณ {formatDate(water.checkedOn)}{' '}
           ไม่ใช่เว็บของหน่วยงานรัฐ และไม่ใช่คำแนะนำทางการแพทย์
           <p className="mt-2">

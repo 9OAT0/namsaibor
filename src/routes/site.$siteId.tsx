@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { LimitBar } from '~/components/DistrictSummary'
+import { PageBand } from '~/components/River'
 import { NotFound } from '~/components/NotFound'
 import { SourceLine } from '~/components/Source'
 import { StatusBadge } from '~/components/Status'
@@ -35,49 +36,51 @@ function SitePage() {
   const results = stationResults(station)
 
   return (
-    <article className="wrap max-w-2xl space-y-6 py-6">
-      <header className="space-y-1">
+    <article>
+      <PageBand>
         <Link
           to="/district/$districtId"
           params={{ districtId: district.id }}
-          className="link inline-block py-2 text-sm"
+          className="inline-block py-2 underline underline-offset-4"
         >
           กลับไป{district.name}
         </Link>
-        <h1 className="text-3xl font-semibold">{station.name}</h1>
-        <p className="text-lg text-muted">
+        <h1 className="text-4xl leading-tight">{station.name}</h1>
+        <p className="text-lg">
           {station.river} · {district.name}
         </p>
-      </header>
-      {station.samples.map((sample) => (
-        <section key={sample.medium + sample.period} className="card space-y-1">
-          <h2 className="text-xl font-semibold">{MEDIUM_LABEL[sample.medium]}</h2>
-          <p className="text-muted">เก็บตัวอย่าง {sample.period}
-            {sample.method && ` · ${sample.method}`}
-          </p>
-          <ul className="divide-y">
-            {results
-              .filter((r) => r.medium === sample.medium && r.period === sample.period)
-              .map((result) => (
-                <li key={result.substance} className="py-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="font-medium">{SUBSTANCE_LABEL[result.substance]}</h3>
-                      <StatusBadge status={verdict(result)} />
+      </PageBand>
+      <div className="wrap max-w-3xl space-y-10 py-8">
+        {station.samples.map((sample) => (
+          <section key={sample.medium + sample.period} className="sheet space-y-1">
+            <h2 className="text-2xl">{MEDIUM_LABEL[sample.medium]}</h2>
+            <p className="text-muted">เก็บตัวอย่าง {sample.period}
+              {sample.method && ` · ${sample.method}`}
+            </p>
+            <ul className="divide-y">
+              {results
+                .filter((r) => r.medium === sample.medium && r.period === sample.period)
+                .map((result) => (
+                  <li key={result.substance} className="py-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="shrink-0">
+                        <h3 className="font-semibold">{SUBSTANCE_LABEL[result.substance]}</h3>
+                        <StatusBadge status={verdict(result)} />
+                      </div>
+                      <div className="min-w-0 text-right">
+                        <p className="text-lg font-semibold tabular-nums">{formatValue(result)}</p>
+                        <p className="text-xs text-muted">{formatLimit(result)}</p>
+                      </div>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-medium tabular-nums">{formatValue(result)}</p>
-                      <p className="text-xs text-muted">{formatLimit(result)}</p>
-                    </div>
-                  </div>
-                  <LimitBar result={result} status={verdict(result)} />
-                  {valueNote(result) && <p className="mt-2 text-sm">{valueNote(result)}</p>}
-                </li>
-              ))}
-          </ul>
-          <SourceLine source={water.sources[sample.source]} />
-        </section>
-      ))}
+                    <LimitBar result={result} status={verdict(result)} />
+                    {valueNote(result) && <p className="mt-2 text-sm">{valueNote(result)}</p>}
+                  </li>
+                ))}
+            </ul>
+            <SourceLine source={water.sources[sample.source]} />
+          </section>
+        ))}
+      </div>
     </article>
   )
 }

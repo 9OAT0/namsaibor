@@ -1,6 +1,7 @@
 import { Await, Link, createFileRoute } from '@tanstack/react-router'
 import { Suspense } from 'react'
 import { z } from 'zod'
+import { PageBand } from '~/components/River'
 import { SourceLine } from '~/components/Source'
 import { getFeed } from '~/water/feed'
 import { formatDate, isSummarized, water, type Source } from '~/water/water'
@@ -29,45 +30,49 @@ function News() {
   )
 
   return (
-    <div className="wrap max-w-2xl space-y-6 py-6">
-      <h1 className="text-4xl font-semibold">ข่าวและเอกสาร</h1>
-      <div className="flex flex-wrap gap-2">
-        {FILTERS.map((filter) => (
-          <Link
-            key={filter.label}
-            to="/news"
-            search={{ kind: filter.kind }}
-            data-on={filter.kind === kind}
-            className="pill border-white/60 bg-panel/85 backdrop-blur-md dark:border-white/10 data-[on=true]:border-deep data-[on=true]:bg-deep data-[on=true]:text-white"
-          >
-            {filter.label}
-          </Link>
-        ))}
+    <>
+      <PageBand>
+        <h1 className="text-5xl leading-tight">ข่าวและเอกสาร</h1>
+      </PageBand>
+      <div className="wrap max-w-3xl space-y-8 py-6">
+        <div className="flex flex-wrap gap-x-6">
+          {FILTERS.map((filter) => (
+            <Link
+              key={filter.label}
+              to="/news"
+              search={{ kind: filter.kind }}
+              data-on={filter.kind === kind}
+              className="tab"
+            >
+              {filter.label}
+            </Link>
+          ))}
+        </div>
+        <section className="sheet space-y-2">
+          <h2 className="text-2xl">ข่าวล่าสุดจากต้นทาง</h2>
+          <p className="text-sm text-muted">เว็บดึงหัวข้อเอง ยังไม่ได้ตรวจหรือรวมในแผนที่</p>
+          <Suspense fallback={<p>กำลังดึงข่าว</p>}>
+            <Await promise={feed}>{(data) => <LatestNews data={data} kind={kind} />}</Await>
+          </Suspense>
+        </section>
+        <h2 className="text-2xl">ที่สรุปแล้ว</h2>
+        <ol className="divide-y border-t-2 border-t-ink">
+          {events.map((event) => (
+            <li key={event.date + event.title} className="space-y-1 py-5">
+              <p className="text-sm text-muted">
+                {event.date} · {event.place}
+              </p>
+              <h3 className="text-lg font-semibold">
+                {event.title}
+                {event.pending && <span className="text-watch"> (รอผล)</span>}
+              </h3>
+              <p>{event.detail}</p>
+              <SourceLine source={water.sources[event.source]} />
+            </li>
+          ))}
+        </ol>
       </div>
-      <section className="card space-y-2">
-        <h2 className="text-xl font-semibold">ข่าวล่าสุดจากต้นทาง</h2>
-        <p className="text-sm text-muted">เว็บดึงหัวข้อเอง ยังไม่ได้ตรวจหรือรวมในแผนที่</p>
-        <Suspense fallback={<p>กำลังดึงข่าว</p>}>
-          <Await promise={feed}>{(data) => <LatestNews data={data} kind={kind} />}</Await>
-        </Suspense>
-      </section>
-      <h2 className="text-xl font-semibold">ที่สรุปแล้ว</h2>
-      <ol className="space-y-4">
-        {events.map((event) => (
-          <li key={event.date + event.title} className="card space-y-1">
-            <p className="text-sm text-muted">
-              {event.date} · {event.place}
-            </p>
-            <h3 className="text-lg font-semibold">
-              {event.title}
-              {event.pending && <span className="text-watch"> (รอผล)</span>}
-            </h3>
-            <p>{event.detail}</p>
-            <SourceLine source={water.sources[event.source]} />
-          </li>
-        ))}
-      </ol>
-    </div>
+    </>
   )
 }
 

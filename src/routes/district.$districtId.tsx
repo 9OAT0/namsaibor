@@ -1,15 +1,19 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { DistrictHero, DistrictSummary } from '~/components/DistrictSummary'
+import { Await, Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { Suspense } from 'react'
+import { DistrictSummary } from '~/components/DistrictSummary'
+import { PageBand } from '~/components/River'
 import { NotFound } from '~/components/NotFound'
 import { StatusBadge } from '~/components/Status'
 import { getUbonWells } from '~/water/groundwater'
 import { districtStations, findDistrict, stationStatus } from '~/water/water'
 
 export const Route = createFileRoute('/district/$districtId')({
-  loader: async ({ params }) => {
+  loader: ({ params }) => {
     const district = findDistrict(params.districtId)
     if (!district) throw notFound()
-    const groundwater = district.zone === 'ubon' ? await getUbonWells() : undefined
+    const groundwater = district.zone === 'ubon'
+        ? getUbonWells().catch(() => ({ kind: 'unavailable' as const }))
+        : undefined
     return { district, groundwater }
   },
   staleTime: 60 * 60 * 1000,
@@ -24,55 +28,64 @@ function DistrictPage() {
   const { district, groundwater } = Route.useLoaderData()
   const stations = districtStations(district)
   return (
-    <article className="wrap max-w-2xl space-y-8 py-6">
-      <header className="space-y-2">
-        <Link to="/" search={{ district: district.id }} className="link inline-block py-2 text-sm">
+    <article>
+      <PageBand>
+        <Link to="/" search={{ district: district.id }} className="inline-block py-2 underline underline-offset-4">
           กลับไปแผนที่
         </Link>
-        <h1 className="text-center text-4xl font-semibold">{district.name}</h1>
-        <DistrictHero district={district} />
-      </header>
+        <h1 className="text-5xl leading-tight">{district.name}</h1>
+      </PageBand>
+      <div className="wrap max-w-3xl space-y-10 py-8">
+        <DistrictSummary district={district} />
 
-      <DistrictSummary district={district} />
-
-      {stations.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold">ดูตัวเลขของแต่ละจุด</h2>
-          <ul className="card divide-y py-1">
-            {stations.map((station) => (
-              <li key={station.id}>
-                <Link
-                  to="/site/$siteId"
-                  params={{ siteId: station.id }}
-                  className="flex flex-wrap items-center justify-between gap-x-4 py-3 hover:underline"
-                >
-                  <span>
-                    <span className="block font-medium">{station.name}</span>
-                    <span className="text-sm text-muted">
-                      {station.river} · ล่าสุด {station.samples[0].period}
-                      {station.samples[0].method && ` · ${station.samples[0].method}`}
+        {stations.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="text-2xl">ดูตัวเลขของแต่ละจุด</h2>
+            <ul className="divide-y border-t-2 border-t-ink">
+              {stations.map((station) => (
+                <li key={station.id}>
+                  <Link
+                    to="/site/$siteId"
+                    params={{ siteId: station.id }}
+                    className="flex flex-wrap items-center justify-between gap-x-4 py-3 hover:underline"
+                  >
+                    <span>
+                      <span className="block font-medium">{station.name}</span>
+                      <span className="text-sm text-muted">
+                        {station.river} · ล่าสุด {station.samples[0].period}
+                        {station.samples[0].method && ` · ${station.samples[0].method}`}
+                      </span>
                     </span>
-                  </span>
-                  <span className="text-sm">
-                    น้ำ <StatusBadge status={stationStatus(station, 'water')} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+                    <span className="text-sm">
+                      น้ำ <StatusBadge status={stationStatus(station, 'water')} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-      {groundwater && <Groundwater data={groundwater} district={district.name} />}
+        {groundwater && (
+          <section className="space-y-3">
+            <h2 className="text-2xl">แมงกานีสและเหล็กในน้ำบาดาล</h2>
+            <Suspense fallback={<p className="sheet">กำลังดึงข้อมูลน้ำบาดาล</p>}>
+              <Await promise={groundwater}>
+                {(data) => <Groundwater data={data} district={district.name} />}
+              </Await>
+            </Suspense>
+          </section>
+        )}
 
-      <a
-        href="https://epo12.pcd.go.th"
-        target="_blank"
-        rel="noreferrer"
-        className="pill font-medium"
-      >
-        ขอข้อมูลจาก สคพ.12
-      </a>
+        <a
+          href="https://epo12.pcd.go.th"
+          target="_blank"
+          rel="noreferrer"
+          className="btn"
+        >
+          ขอข้อมูลจาก สคพ.12
+        </a>
+      </div>
     </article>
   )
 }
@@ -88,14 +101,13 @@ function Groundwater({
     data.kind === 'ok' ? data.wells.filter((w) => w.district === district) : []
 
   return (
-    <section className="space-y-3">
-      <h2 className="text-xl font-semibold">แมงกานีสและเหล็กในน้ำบาดาล</h2>
+    <>
       {data.kind === 'unavailable' ? (
-        <p className="card">ดึงข้อมูลจาก data.go.th ไม่ได้ในตอนนี้</p>
+        <p className="sheet">ดึงข้อมูลจาก data.go.th ไม่ได้ในตอนนี้</p>
       ) : wells.length === 0 ? (
-        <p className="card">ไม่มีบ่อของอำเภอนี้ในชุดข้อมูล</p>
+        <p className="sheet">ไม่มีบ่อของอำเภอนี้ในชุดข้อมูล</p>
       ) : (
-        <div className="card overflow-x-auto">
+        <div className="sheet overflow-x-auto">
           <table className="w-full text-left tabular-nums">
             <thead className="text-sm text-muted">
               <tr>
@@ -125,6 +137,6 @@ function Groundwater({
           กรมทรัพยากรน้ำบาดาล ผ่าน data.go.th
         </a>
       </p>
-    </section>
+    </>
   )
 }

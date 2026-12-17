@@ -1,50 +1,23 @@
-import {
-  ErrorComponent,
-  Link,
-  useLocation,
-  useRouter,
-} from '@tanstack/react-router'
+import { Link, useRouter } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
   const router = useRouter()
-  const isRoot = useLocation({
-    select: (location) => location.pathname === '/',
-  })
 
   console.error('DefaultCatchBoundary Error:', error)
 
   return (
-    <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
-      <ErrorComponent error={error} />
-      <div className="flex gap-2 items-center flex-wrap">
-        <button
-          onClick={() => {
-            router.invalidate()
-          }}
-          className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-        >
-          Try Again
+    <div className="wrap max-w-3xl space-y-4 py-10">
+      <h1 className="text-4xl">เปิดหน้านี้ไม่ได้</h1>
+      <p>ลองใหม่อีกครั้ง ถ้ายังไม่ได้ ให้กลับมาดูภายหลัง</p>
+      {import.meta.env.DEV && <pre className="overflow-x-auto text-sm text-muted">{String(error)}</pre>}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <button type="button" onClick={() => router.invalidate()} className="btn">
+          ลองใหม่
         </button>
-        {isRoot ? (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-          >
-            Home
-          </Link>
-        ) : (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-            onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
-            }}
-          >
-            Go Back
-          </Link>
-        )}
+        <Link to="/" className="link py-2">
+          กลับหน้าแรก
+        </Link>
       </div>
     </div>
   )

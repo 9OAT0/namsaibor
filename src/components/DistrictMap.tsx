@@ -2,7 +2,7 @@ import { useNavigate } from '@tanstack/react-router'
 import type { FeatureCollection } from 'geojson'
 import type * as Leaflet from 'leaflet'
 import { useEffect, useRef, useState } from 'react'
-import { StatusIcon } from './Status'
+import { SedimentIcon, StatusIcon } from './Status'
 import {
   STATUS_LABEL,
   summarize,
@@ -114,7 +114,7 @@ export function DistrictMap({
       pin.append(district.name)
       const sediment = summarize(district, 'sediment').status
       const alert = medium === 'water' && sediment === 'exceeds'
-      const alertIcon = icons.current?.querySelector(`[data-status="${sediment}"] svg`)
+      const alertIcon = icons.current?.querySelector('[data-sediment] svg')
       if (alert && alertIcon) pin.append(alertIcon.cloneNode(true))
       const marker = L.marker(district.point, {
         icon: L.divIcon({ html: pin, className: `map-pin ${status}`, iconSize: [0, 0] }),
@@ -139,12 +139,15 @@ export function DistrictMap({
             <StatusIcon status={status} />
           </span>
         ))}
+        <span data-sediment>
+          <SedimentIcon />
+        </span>
       </div>
       <div
         ref={container}
         role="region"
         aria-label="แผนที่ผลตรวจ"
-        className="isolate h-[34rem] rounded-xl border bg-land! md:h-[40rem]"
+        className="isolate h-[34rem] bg-land! md:h-[40rem]"
       />
     </>
   )
