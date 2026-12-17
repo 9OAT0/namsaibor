@@ -93,6 +93,12 @@ function SubstanceRow({ check }: { check: Check }) {
   )
 }
 
+function dateLabel({ checks }: Summary) {
+  if (checks.every((check) => check.dated === 'sampled')) return 'เก็บตัวอย่าง'
+  if (checks.every((check) => check.dated === 'reported')) return 'ประกาศ'
+  return 'เก็บหรือประกาศ'
+}
+
 function AnswerRow({
   status,
   label,
@@ -125,7 +131,7 @@ function AnswerRow({
               (summary.exceeding > 0
                 ? `เกินใน ${summary.exceeding} จาก ${summary.tested} จุดที่ตรวจ · `
                 : `ตรวจ ${summary.tested} จุด · `)}
-            ผลของ {[...new Set([first, last])].map(formatMonth).join(' ถึง ')}
+            {dateLabel(summary)} {[...new Set([first, last])].map(formatMonth).join(' ถึง ')}
             {isStale(first) && (
               <strong className="text-watch">
                 {' '}· {isStale(last) ? STALE_LABEL : `บางผล${STALE_LABEL}`}
