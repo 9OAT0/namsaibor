@@ -55,7 +55,7 @@ function messageFor(found: Exclude<Found, { kind: 'here' }>) {
     case 'nearby':
       return `น่าจะอยู่ในอำเภอ${found.district.name} ถ้าใช่ กดดูผล`
     case 'outside':
-      return 'คุณอยู่นอกอุบลฯ เลือกอำเภอที่อยากดูได้เลย'
+      return ''
     case 'denied':
       return 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เลือกอำเภอเองได้เลย'
     case 'failed':
@@ -72,7 +72,7 @@ export function DistrictPicker({ autoLocate }: { autoLocate: boolean }) {
   useEffect(() => {
     if (!autoLocate || answered) return
     const id = ++request.current
-    setMessage('กำลังหาอำเภอที่คุณอยู่ ถ้าเครื่องถาม กดอนุญาต')
+    setMessage('กำลังหาอำเภอที่คุณอยู่ ถ้าเครื่องถาม กดอนุญาต เว็บนี้ไม่เก็บตำแหน่งของคุณ')
     locate().then((found) => {
       if (id !== request.current) return
       answered = true
@@ -123,9 +123,7 @@ export function DistrictPicker({ autoLocate }: { autoLocate: boolean }) {
           ดูผล
         </button>
       </div>
-      <p role="status" className="min-h-6">
-        {message || 'เว็บนี้ไม่เก็บตำแหน่งของคุณ'}
-      </p>
+      <p role="status">{message}</p>
     </form>
   )
 }
