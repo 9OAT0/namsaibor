@@ -1,7 +1,8 @@
 import { Await, Link, createFileRoute } from '@tanstack/react-router'
-import { Suspense, type FormEvent } from 'react'
+import { Suspense } from 'react'
 import { z } from 'zod'
 import { DistrictMap } from '~/components/DistrictMap'
+import { DistrictPicker } from '~/components/DistrictPicker'
 import { DistrictSummary } from '~/components/DistrictSummary'
 import { DrinkingNote } from '~/components/DrinkingNote'
 import { RiverArt } from '~/components/River'
@@ -67,19 +68,10 @@ export const Route = createFileRoute('/')({
 function Home() {
   const query = Route.useSearch()
   const { feed } = Route.useLoaderData()
-  const navigate = Route.useNavigate()
   const selected = findDistrict(query.district)
   const zone = query.zone ?? selected?.zone ?? 'ubon'
   const medium = query.medium ?? 'water'
   const districts = water.districts.filter((d) => d.zone === zone)
-
-  function openDistrict(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const districtId = new FormData(event.currentTarget).get('district')
-    if (typeof districtId === 'string' && districtId) {
-      navigate({ to: '/district/$districtId', params: { districtId } })
-    }
-  }
 
   return (
     <>
@@ -91,23 +83,7 @@ function Home() {
             <br />
             เคยตรวจโลหะหนักหรือยัง?
           </h1>
-          <form onSubmit={openDistrict} className="flex w-full max-w-md gap-2">
-            <select
-              name="district"
-              required
-              defaultValue=""
-              aria-label="เลือกอำเภอ"
-              className="field min-w-0 flex-1"
-            >
-              <option value="" disabled>เลือกอำเภอของคุณ</option>
-              {ubonDistricts.toSorted((a, b) => a.name.localeCompare(b.name, 'th')).map((d) => (
-                <option key={d.id} value={d.id}>{d.name}</option>
-              ))}
-            </select>
-            <button className="min-h-12 rounded-sm bg-hat px-6 font-semibold whitespace-nowrap text-[#1b1e26]">
-              ดูผล
-            </button>
-          </form>
+          <DistrictPicker />
           <p className="max-w-md text-sm">
             ภาพวาดแม่น้ำสองสีที่โขงเจียม โขงสีปูน มูลสีคราม สีของน้ำไม่ได้บอกว่ามีสารหนู
           </p>
