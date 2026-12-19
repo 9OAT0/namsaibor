@@ -1,0 +1,17 @@
+{
+  "source": "https://data.go.th/dataset/elab",
+  "retrieved": "19 ธ.ค. 2569",
+  "sourceUpdated": "27 มิ.ย. 2568",
+  "wells": [
+    {"id":18,"well":"6511C015","subdistrict":"หนองขอน","district":"เมืองอุบลราชธานี","iron":0.2,"manganese":0.1},
+    {"id":230,"well":"6511D013","subdistrict":"เมืองศรีไค","district":"วารินชำราบ","iron":0,"manganese":0},
+    {"id":231,"well":"511C030","subdistrict":"ตาเกา","district":"น้ำขุ่น","iron":0,"manganese":0},
+    {"id":232,"well":"5511C018","subdistrict":"โดมประดิษฐ์","district":"น้ำยืน","iron":0,"manganese":0.2},
+    {"id":233,"well":"5511C022","subdistrict":"หนองสะโน","district":"บุณฑริก","iron":0,"manganese":0},
+    {"id":363,"well":"6511B027","subdistrict":"ไร่ใต้","district":"พิบูลมังสาหาร","iron":0,"manganese":0.2},
+    {"id":364,"well":"6511B027","subdistrict":"ไร่ใต้","district":"พิบูลมังสาหาร","iron":0,"manganese":0.1},
+    {"id":365,"well":"6511B026","subdistrict":"ไร่ใต้","district":"พิบูลมังสาหาร","iron":0,"manganese":0},
+    {"id":366,"well":"6511B026","subdistrict":"ไร่ใต้","district":"พิบูลมังสาหาร","iron":0,"manganese":0},
+    {"id":424,"well":"6311E010","subdistrict":"นาโพธิ์กลาง","district":"โขงเจียม","iron":0,"manganese":0}
+  ]
+}
