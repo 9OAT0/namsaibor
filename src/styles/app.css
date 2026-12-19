@@ -123,6 +123,32 @@
       0 0 3px var(--color-panel);
   }
 
+  .map-pin > div.marked {
+    translate: -50% -0.6875rem;
+  }
+
+  .map-pin > div[data-place='right'] {
+    flex-direction: row;
+    gap: 0.25rem;
+    translate: -0.6875rem -50%;
+  }
+
+  .map-pin > div[data-place='left'] {
+    flex-direction: row-reverse;
+    gap: 0.25rem;
+    translate: calc(-100% + 0.6875rem) -50%;
+  }
+
+  .map-pin > div[data-place='none'] .name {
+    visibility: hidden;
+  }
+
+  .map-pin .name {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+
   .map-pin:not(.no-data) > div {
     font-weight: 700;
   }

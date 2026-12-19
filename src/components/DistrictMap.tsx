@@ -19,6 +19,43 @@ const BOUNDS: Record<Zone, Leaflet.LatLngBoundsLiteral> = {
 
 const STATUSES: Status[] = ['within', 'exceeds', 'no-data']
 
+type Place = 'below' | 'right' | 'left' | 'none'
+
+const PRIORITY: Record<Status, number> = { exceeds: 0, within: 1, 'no-data': 2 }
+
+function overlaps(a: DOMRect, b: DOMRect) {
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+}
+
+function inside(inner: DOMRect, outer: DOMRect) {
+  return (
+    inner.left >= outer.left &&
+    inner.right <= outer.right &&
+    inner.top >= outer.top &&
+    inner.bottom <= outer.bottom
+  )
+}
+
+function declutter(frame: HTMLElement, pins: HTMLElement[]) {
+  const bounds = frame.getBoundingClientRect()
+  const taken = pins.flatMap((pin) => {
+    const icon = pin.querySelector(':scope > svg')
+    return icon ? [icon.getBoundingClientRect()] : []
+  })
+  for (const pin of pins) {
+    const name = pin.querySelector<HTMLElement>('.name')
+    if (!name) continue
+    const places: Place[] = pin.classList.contains('marked') ? ['below', 'right', 'left'] : ['below']
+    const fits = places.find((place) => {
+      pin.dataset.place = place
+      const box = name.getBoundingClientRect()
+      return inside(box, bounds) && !taken.some((other) => overlaps(box, other))
+    })
+    pin.dataset.place = fits ?? 'none'
+    if (fits) taken.push(name.getBoundingClientRect())
+  }
+}
+
 type Loaded = {
   L: typeof Leaflet
   map: Leaflet.Map
@@ -105,17 +142,25 @@ export function DistrictMap({
       }).addTo(layer)
     }
 
+    const pins: { pin: HTMLElement; rank: number }[] = []
     for (const district of districts) {
       const { status } = summarize(district, medium)
       const pin = document.createElement('div')
       const icon = icons.current?.querySelector(`[data-status="${status}"] svg`)
       const plain = zone === 'ubon' && (status === 'within' || status === 'no-data')
-      if (icon && !plain) pin.append(icon.cloneNode(true))
-      pin.append(district.name)
+      if (icon && !plain) {
+        pin.append(icon.cloneNode(true))
+        pin.classList.add('marked')
+      }
+      const name = document.createElement('span')
+      name.className = 'name'
+      name.append(district.name)
+      pin.append(name)
       const sediment = summarize(district, 'sediment').status
       const alert = medium === 'water' && sediment === 'exceeds'
       const alertIcon = icons.current?.querySelector('[data-sediment] svg')
-      if (alert && alertIcon) pin.append(alertIcon.cloneNode(true))
+      if (alert && alertIcon) name.append(alertIcon.cloneNode(true))
+      pins.push({ pin, rank: district.id === selectedId ? -1 : PRIORITY[status] })
       const marker = L.marker(district.point, {
         icon: L.divIcon({ html: pin, className: `map-pin ${status}`, iconSize: [0, 0] }),
       })
@@ -126,7 +171,14 @@ export function DistrictMap({
         ?.setAttribute('aria-label', `${district.name}: ${STATUS_LABEL[status]}${alert ? ' ตะกอนดินเกินมาตรฐาน' : ''}`)
     }
 
+    const ordered = pins.toSorted((a, b) => a.rank - b.rank).map(({ pin }) => pin)
+    const frame = map.getContainer()
+    const place = () => declutter(frame, ordered)
+    place()
+    map.on('moveend resize', place)
+
     return () => {
+      map.off('moveend resize', place)
       layer.remove()
     }
   }, [loaded, zone, districts, medium, selectedId, navigate])
