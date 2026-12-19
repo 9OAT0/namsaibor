@@ -83,7 +83,7 @@ function Home() {
             <br />
             เคยตรวจโลหะหนักหรือยัง?
           </h1>
-          <DistrictPicker />
+          <DistrictPicker autoLocate={!query.district && !query.zone && !query.medium} />
           <p className="max-w-md text-sm">
             ภาพวาดแม่น้ำสองสีที่โขงเจียม โขงสีปูน มูลสีคราม สีของน้ำไม่ได้บอกว่ามีสารหนู
           </p>

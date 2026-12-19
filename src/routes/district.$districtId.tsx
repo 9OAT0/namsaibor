@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { ClientOnly, Link, createFileRoute, notFound, useLocation } from '@tanstack/react-router'
 import { DistrictSummary } from '~/components/DistrictSummary'
 import { PageBand } from '~/components/River'
 import { NotFound } from '~/components/NotFound'
@@ -22,6 +22,7 @@ export const Route = createFileRoute('/district/$districtId')({
 function DistrictPage() {
   const { district } = Route.useLoaderData()
   const stations = districtStations(district)
+  const located = useLocation({ select: (location) => location.state.located })
   return (
     <article>
       <PageBand>
@@ -29,6 +30,16 @@ function DistrictPage() {
           กลับไปแผนที่
         </Link>
         <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-tight">{district.name}</h1>
+        <ClientOnly>
+          {located && (
+            <p>
+              เลือกจากตำแหน่งของคุณ{' '}
+              <Link to="/" className="inline-block py-2 underline underline-offset-4">
+                ไม่ใช่อำเภอนี้ เลือกใหม่
+              </Link>
+            </p>
+          )}
+        </ClientOnly>
       </PageBand>
       <div className="wrap max-w-3xl space-y-10 py-5 sm:py-8">
         <DistrictSummary district={district} />

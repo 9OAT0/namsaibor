@@ -1,11 +1,24 @@
 import { useNavigate } from '@tanstack/react-router'
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { districtAt, type DistrictBoundaries } from '~/water/locate'
-import { findDistrict, ubonDistricts } from '~/water/water'
+import { findDistrict, ubonDistricts, type District } from '~/water/water'
 
-const ROUGH_METRES = 2000
+declare module '@tanstack/react-router' {
+  interface HistoryState {
+    located?: boolean
+  }
+}
+
+const ROUGH_METRES = 5000
 
 const options = ubonDistricts.toSorted((a, b) => a.name.localeCompare(b.name, 'th'))
+
+let answered = false
+
+type Found =
+  | { kind: 'here'; district: District }
+  | { kind: 'nearby'; district: District }
+  | { kind: 'outside' | 'denied' | 'failed' }
 
 function currentPosition() {
   return new Promise<GeolocationPosition>((resolve, reject) =>
@@ -16,71 +29,83 @@ function currentPosition() {
   )
 }
 
-async function locate(): Promise<{ districtId: string; message: string }> {
+async function locate(): Promise<Found> {
   try {
     const [{ coords }, boundaries] = await Promise.all([
       currentPosition(),
       import('~/water/ubon-districts.json'),
     ])
-    const districtId = districtAt(
-      { lat: coords.latitude, lng: coords.longitude },
-      boundaries.default as unknown as DistrictBoundaries,
+    const district = findDistrict(
+      districtAt(
+        { lat: coords.latitude, lng: coords.longitude },
+        boundaries.default as unknown as DistrictBoundaries,
+      ),
     )
-    if (!districtId) {
-      return { districtId: '', message: 'คุณอยู่นอกอุบลฯ เลือกอำเภอที่อยากดูได้เลย' }
-    }
-    const name = findDistrict(districtId)?.name
-    return {
-      districtId,
-      message:
-        coords.accuracy > ROUGH_METRES
-          ? `น่าจะอยู่ในอำเภอ${name} แต่ตำแหน่งยังไม่แม่น ถ้าไม่ใช่ เลือกใหม่ได้`
-          : `คุณอยู่ในอำเภอ${name} ถ้าไม่ใช่ เลือกใหม่ได้`,
-    }
+    if (!district) return { kind: 'outside' }
+    return { kind: coords.accuracy > ROUGH_METRES ? 'nearby' : 'here', district }
   } catch (error) {
     const denied =
       error instanceof GeolocationPositionError && error.code === error.PERMISSION_DENIED
-    return {
-      districtId: '',
-      message: denied
-        ? 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เลือกอำเภอเองได้เลย'
-        : 'หาตำแหน่งไม่ได้ เลือกอำเภอเองได้เลย',
-    }
+    return { kind: denied ? 'denied' : 'failed' }
   }
 }
 
-export function DistrictPicker() {
+function messageFor(found: Exclude<Found, { kind: 'here' }>) {
+  switch (found.kind) {
+    case 'nearby':
+      return `น่าจะอยู่ในอำเภอ${found.district.name} ถ้าใช่ กดดูผล`
+    case 'outside':
+      return 'คุณอยู่นอกอุบลฯ เลือกอำเภอที่อยากดูได้เลย'
+    case 'denied':
+      return 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เลือกอำเภอเองได้เลย'
+    case 'failed':
+      return 'หาตำแหน่งไม่ได้ เลือกอำเภอเองได้เลย'
+  }
+}
+
+export function DistrictPicker({ autoLocate }: { autoLocate: boolean }) {
   const navigate = useNavigate()
   const [districtId, setDistrictId] = useState('')
   const [message, setMessage] = useState('')
-  const [locating, setLocating] = useState(false)
   const request = useRef(0)
+
+  useEffect(() => {
+    if (!autoLocate || answered) return
+    const id = ++request.current
+    setMessage('กำลังหาอำเภอที่คุณอยู่ ถ้าเครื่องถาม กดอนุญาต')
+    locate().then((found) => {
+      if (id !== request.current) return
+      answered = true
+      if (found.kind === 'here') {
+        navigate({
+          to: '/district/$districtId',
+          params: { districtId: found.district.id },
+          state: { located: true },
+        })
+        return
+      }
+      if (found.kind === 'nearby') setDistrictId(found.district.id)
+      setMessage(messageFor(found))
+    })
+    return () => {
+      request.current++
+    }
+  }, [autoLocate, navigate])
+
+  function choose(id: string) {
+    request.current++
+    answered = true
+    setDistrictId(id)
+    setMessage('')
+  }
 
   function open(event: FormEvent) {
     event.preventDefault()
     navigate({ to: '/district/$districtId', params: { districtId } })
   }
 
-  function choose(id: string) {
-    request.current++
-    setDistrictId(id)
-    setMessage('')
-    setLocating(false)
-  }
-
-  async function fillFromLocation() {
-    const id = ++request.current
-    setLocating(true)
-    setMessage('กำลังหาตำแหน่ง')
-    const found = await locate()
-    if (id !== request.current) return
-    setDistrictId(found.districtId)
-    setMessage(found.message)
-    setLocating(false)
-  }
-
   return (
-    <form onSubmit={open} className="max-w-md space-y-2">
+    <form onSubmit={open} className="max-w-md space-y-3">
       <div className="flex gap-2">
         <select
           required
@@ -98,16 +123,8 @@ export function DistrictPicker() {
           ดูผล
         </button>
       </div>
-      <button
-        type="button"
-        onClick={fillFromLocation}
-        disabled={locating}
-        className="min-h-11 cursor-pointer underline underline-offset-4"
-      >
-        ใช้ตำแหน่งปัจจุบันของฉัน
-      </button>
       <p role="status" className="min-h-6">
-        {message || <span className="text-sm">เว็บนี้ไม่เก็บตำแหน่งของคุณ</span>}
+        {message || 'เว็บนี้ไม่เก็บตำแหน่งของคุณ'}
       </p>
     </form>
   )
